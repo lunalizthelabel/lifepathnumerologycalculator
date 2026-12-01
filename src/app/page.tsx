@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import HomeContent from '@/components/HomeContent';
+import ReportTeaser from '@/components/ReportTeaser';
 import NumberGrid from '@/components/NumberGrid';
 import FAQ from '@/components/FAQ';
 
@@ -78,7 +79,9 @@ export default function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <main>
         {/* Hero + result (result renders outside hero to prevent canvas stretch) */}
-        <HomeContent />
+        <div id="calculator">
+          <HomeContent teaser={<ReportTeaser />} />
+        </div>
 
         {/* How it works */}
         <section className="px-6 py-24" aria-labelledby="how-it-works" style={{ borderTop: '1px solid var(--color-border)', background: 'var(--color-bg)' }}>
