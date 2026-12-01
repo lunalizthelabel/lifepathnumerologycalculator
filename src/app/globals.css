@@ -357,3 +357,202 @@ input[type="date"]::-webkit-date-and-time-value {
     transition: none;
   }
 }
+
+/* Free result: keyword chips, pull quote, icon lists, 9 year cycle */
+.lp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto 28px;
+  max-width: 560px;
+}
+.lp-chips li {
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-raised);
+  padding: 7px 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: var(--fs-12);
+  font-weight: var(--fw-500);
+  letter-spacing: 0.5px;
+  color: var(--color-accent-deep);
+}
+.lp-pullquote {
+  position: relative;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 28px 24px 24px;
+  background: var(--color-accent-soft);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: var(--fs-22);
+  font-weight: var(--fw-400);
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+.lp-pullquote::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 40px;
+  height: 2px;
+  transform: translateX(-50%);
+  background: var(--color-accent);
+}
+.lp-traits {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lp-traits li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-family: 'DM Sans', sans-serif;
+  font-size: var(--fs-14);
+  font-weight: var(--fw-500);
+  line-height: 1.4;
+  color: var(--color-ink);
+}
+.lp-year-number {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--color-accent);
+  border-radius: 50%;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: var(--fs-30);
+  line-height: 1;
+  color: var(--color-accent);
+}
+.lp-cycle {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 4px;
+}
+.lp-cycle li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  border: 1px solid var(--color-border);
+  font-family: 'DM Sans', sans-serif;
+  font-size: var(--fs-12);
+  font-weight: var(--fw-500);
+  color: var(--color-faint);
+}
+.lp-cycle li[data-state="done"] {
+  background: var(--color-accent-soft);
+  border-color: transparent;
+  color: var(--color-accent-deep);
+}
+.lp-cycle li[data-state="current"] {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-bg-raised);
+}
+.lp-cycle-ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: var(--fs-11);
+  color: var(--color-faint);
+}
+
+/* Result teaser: progress strip and the visitor's own locked numbers */
+.lp-progress {
+  display: flex;
+  gap: 4px;
+  max-width: 320px;
+  margin: 22px auto 0;
+}
+.lp-progress li {
+  flex: 1;
+  height: 4px;
+  background: var(--color-border);
+}
+.lp-progress li[data-done="true"] {
+  background: var(--color-accent);
+}
+.lp-locked {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 22px 0 24px;
+}
+@media (min-width: 640px) {
+  .lp-locked {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.lp-locked li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 10px 14px;
+  border: 1px dashed var(--color-accent);
+  background: var(--color-accent-soft);
+  text-align: center;
+}
+.lp-locked-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: var(--fs-48);
+  line-height: 1;
+  color: var(--color-accent);
+  margin-bottom: 8px;
+}
+.lp-locked-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: var(--fs-13);
+  font-weight: var(--fw-600);
+  color: var(--color-ink);
+}
+.lp-locked-detail {
+  font-family: 'DM Sans', sans-serif;
+  font-size: var(--fs-12);
+  color: var(--color-muted);
+  margin-top: 2px;
+}
+.lp-locked-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border);
+  font-family: 'DM Sans', sans-serif;
+  font-size: var(--fs-11);
+  line-height: 1.3;
+  color: var(--color-accent-deep);
+}
+.lp-locked-status svg {
+  margin-top: 0 !important;
+  width: 11px;
+  height: 13px;
+}
+.lp-unlock {
+  display: inline-block;
+  background: var(--color-ink);
+  color: var(--color-bg-raised);
+  font-family: 'DM Sans', sans-serif;
+  font-size: var(--fs-13);
+  font-weight: var(--fw-600);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 16px 28px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .lp-unlock {
+    display: block;
+    font-size: 13px;
+    letter-spacing: 1px;
+    padding: 16px 8px;
+  }
+}

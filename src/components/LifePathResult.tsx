@@ -6,6 +6,8 @@ import { NUMBER_MEANINGS, PERSONAL_YEAR_THEMES } from '@/lib/numberMeanings';
 import { formatBirthDate } from '@/lib/numerology';
 import NumerologyLayer2Checkout from './NumerologyLayer2Checkout';
 import SampleCarousel from './report/SampleCarousel';
+import ReviewCarousel from './ReviewCarousel';
+import { calculateCoreNumbers } from '@/lib/numerology/core';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function loadScript(src: string, globalKey: string): Promise<any> {
@@ -228,6 +230,91 @@ function Chevron() {
   );
 }
 
+const sans = "'DM Sans', sans-serif";
+const serif = "'Cormorant Garamond', serif";
+
+const blockLabel = {
+  fontFamily: sans,
+  fontSize: 'var(--fs-10)',
+  fontWeight: 'var(--fw-500)',
+  letterSpacing: '3px',
+  textTransform: 'uppercase' as const,
+  color: 'var(--color-accent)',
+  marginBottom: 10,
+};
+
+/** "Independence, ambition, pioneering spirit." becomes three short keywords. */
+function keywords(tagline: string) {
+  return tagline
+    .replace(/\.$/, '')
+    .split(/[,:]/)
+    .map((w) => w.trim())
+    .filter(Boolean)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1));
+}
+
+/** Split a description into sentences: the first is shown as the lead line, the rest as short points. */
+function splitSentences(text: string) {
+  return text.split(/(?<=[.!?])\s+/).filter(Boolean);
+}
+
+function ageRange(fromAge: number, toAge: number | null) {
+  return toAge === null ? `From age ${fromAge}` : `Age ${fromAge} to ${toAge}`;
+}
+
+/**
+ * The visitor's other numbers, which only the paid report explains.
+ * The numbers themselves are shown; their meaning is not.
+ */
+function lockedNumbers(birthDate: string) {
+  try {
+    const n = calculateCoreNumbers(birthDate);
+    const month = new Date().toLocaleString('en-US', { month: 'long' });
+    return [
+      { label: 'Birthday Number', number: n.birthdayNumber, detail: 'How your gifts show up' },
+      { label: 'Life Cycle', number: n.activeCycle.number, detail: ageRange(n.activeCycle.fromAge, n.activeCycle.toAge) },
+      { label: 'Pinnacle', number: n.activePinnacle.number, detail: ageRange(n.activePinnacle.fromAge, n.activePinnacle.toAge) },
+      { label: 'Personal Month', number: n.personalMonth, detail: `${month} ${n.currentYear}` },
+    ];
+  } catch {
+    return [];
+  }
+}
+
+function SectionHeading({ id, label, title }: { id: string; label: string; title: string }) {
+  return (
+    <div className="mb-5 text-center">
+      <p className="eyebrow mb-3 justify-center">{label}</p>
+      <h3 id={id} style={{ fontFamily: serif, fontSize: 'var(--fs-26)', fontWeight: 'var(--fw-400)', lineHeight: 1.25, color: 'var(--color-ink)' }}>
+        {title}
+      </h3>
+    </div>
+  );
+}
+
+function TraitIcon({ kind }: { kind: 'plus' | 'minus' }) {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" style={{ flexShrink: 0, marginTop: 1, color: kind === 'plus' ? 'var(--color-accent)' : 'var(--color-faint)' }}>
+      <circle cx="9" cy="9" r="8.4" stroke="currentColor" strokeWidth="1.2" />
+      {kind === 'plus' ? (
+        <path d="M5.5 9.2l2.4 2.4 4.6-5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+      ) : (
+        <path d="M5.5 9h7" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+      )}
+    </svg>
+  );
+}
+
+function WatchIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" style={{ flexShrink: 0, marginTop: 1, color: 'var(--color-accent-deep)' }}>
+      <circle cx="9" cy="9" r="8.4" stroke="currentColor" strokeWidth="1.2" />
+      <path d="M9 5v4.6" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+      <circle cx="9" cy="12.6" r="0.9" fill="currentColor" />
+    </svg>
+  );
+}
+
 /**
  * Fixed call to action. Shows once the life path result has scrolled off the top,
  * hides while the order form is on screen. Position is fixed, so it never moves the page.
@@ -274,10 +361,11 @@ export default function LifePathResult({ lifePath, personalYear, birthDate }: Pr
   const [downloading, setDownloading] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
   const meaning = NUMBER_MEANINGS[lifePath];
-  const pyMeaning = NUMBER_MEANINGS[personalYear];
   const pyTheme = PERSONAL_YEAR_THEMES[personalYear];
   const isMaster = [11, 22, 33].includes(lifePath);
   const year = new Date().getFullYear();
+  const [purpose, ...points] = splitSentences(meaning.description);
+  const locked = lockedNumbers(birthDate);
 
   const handleDownload = async () => {
     if (downloading) return;
@@ -319,104 +407,164 @@ export default function LifePathResult({ lifePath, personalYear, birthDate }: Pr
           {meaning.name}
         </motion.h2>
 
-        {/* Hook callout */}
+        {/* Keywords */}
+        <motion.ul
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.35 }}
+          className="lp-chips"
+          aria-label="Keywords for this life path"
+        >
+          {keywords(meaning.tagline).map((word) => (
+            <li key={word}>{word}</li>
+          ))}
+        </motion.ul>
+
+        {/* Hook: the one line to remember */}
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.4 }}
-          style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 'var(--fs-19)', fontWeight: 'var(--fw-400)', fontStyle: 'italic', color: 'var(--color-accent-deep)', borderLeft: '2px solid var(--color-accent)', paddingLeft: 20, textAlign: 'left', maxWidth: 560, margin: '0 auto 24px', lineHeight: 1.75 }}
+          className="lp-pullquote"
         >
           {meaning.hook}
         </motion.p>
-
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5 }}
-          style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 'var(--fs-17)', fontWeight: 'var(--fw-400)', lineHeight: 1.85, color: 'var(--color-body)', maxWidth: 560, margin: '0 auto' }}
-        >
-          {meaning.description}
-        </motion.p>
       </div>
 
+      {/* ── Life path: purpose first, then the rest as short points ── */}
+      <motion.section
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.5 }}
+        className="mb-8"
+        aria-labelledby="lp-purpose"
+      >
+        <SectionHeading id="lp-purpose" label="Your life path" title={`What a ${lifePath} is here to do`} />
+        <div style={{ border: '1px solid var(--color-border)', background: 'var(--color-bg-raised)' }}>
+          <div className="p-6" style={{ borderBottom: points.length ? '1px solid var(--color-border)' : 'none' }}>
+            <p style={blockLabel}>Your purpose</p>
+            <p style={{ fontFamily: serif, fontSize: 'var(--fs-22)', fontWeight: 'var(--fw-500)', lineHeight: 1.4, color: 'var(--color-ink)' }}>
+              {purpose}
+            </p>
+          </div>
+          {points.length > 0 && (
+            <details className="lp-details">
+              <summary className="px-6 py-4" style={{ fontFamily: sans, fontSize: 'var(--fs-12)', fontWeight: 'var(--fw-500)', color: 'var(--color-accent-deep)' }}>
+                More about Life Path {lifePath}
+                <Chevron />
+              </summary>
+              <ol style={{ borderTop: '1px solid var(--color-border)' }}>
+                {points.map((point, i) => (
+                  <li key={i} className="flex gap-4 px-6 py-4" style={{ borderTop: i ? '1px solid var(--color-border-soft)' : 'none' }}>
+                    <span aria-hidden="true" style={{ fontFamily: sans, fontSize: 'var(--fs-11)', fontWeight: 'var(--fw-500)', letterSpacing: '1px', color: 'var(--color-accent)', paddingTop: 6, flexShrink: 0 }}>
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <p style={{ fontFamily: serif, fontSize: 'var(--fs-17)', fontWeight: 'var(--fw-400)', lineHeight: 1.7, color: 'var(--color-body)' }}>{point}</p>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          )}
+        </div>
+      </motion.section>
+
       {/* ── Strengths + Challenges ── */}
-      <motion.div
+      <motion.section
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.6 }}
-        className="mb-10 grid grid-cols-2"
-        style={{ border: '1px solid var(--color-border)', gap: 1, background: 'var(--color-border)' }}
+        className="mb-8"
+        aria-labelledby="lp-traits"
       >
-        <div className="p-4 sm:p-6" style={{ background: 'var(--color-bg-raised)' }}>
-          <h3 style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 'var(--fs-9)', letterSpacing: '3px', textTransform: 'uppercase', color: 'var(--color-accent)', marginBottom: 16 }}>
-            Strengths
-          </h3>
-          <ul className="space-y-2">
-            {meaning.strengths.map((s) => (
-              <li key={s} style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 'var(--fs-16)', fontWeight: 'var(--fw-400)', color: 'var(--color-body)' }}>{s}</li>
-            ))}
-          </ul>
+        <SectionHeading id="lp-traits" label="At a glance" title="Your strengths and challenges" />
+        <div className="grid grid-cols-2" style={{ border: '1px solid var(--color-border)', gap: 1, background: 'var(--color-border)' }}>
+          {[
+            { title: 'Strengths', items: meaning.strengths, kind: 'plus' as const },
+            { title: 'Challenges', items: meaning.challenges, kind: 'minus' as const },
+          ].map(({ title, items, kind }) => (
+            <div key={title} className="p-4 sm:p-6" style={{ background: 'var(--color-bg-raised)' }}>
+              <h4 style={{ ...blockLabel, marginBottom: 14 }}>{title}</h4>
+              <ul className="lp-traits">
+                {items.map((item) => (
+                  <li key={item}>
+                    <TraitIcon kind={kind} />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
-        <div className="p-4 sm:p-6" style={{ background: 'var(--color-bg-raised)' }}>
-          <h3 style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 'var(--fs-9)', letterSpacing: '3px', textTransform: 'uppercase', color: 'var(--color-accent)', marginBottom: 16 }}>
-            Challenges
-          </h3>
-          <ul className="space-y-2">
-            {meaning.challenges.map((c) => (
-              <li key={c} style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 'var(--fs-16)', fontWeight: 'var(--fw-400)', color: 'var(--color-body)' }}>{c}</li>
-            ))}
-          </ul>
-        </div>
-      </motion.div>
+      </motion.section>
 
       {/* ── Personal Year ── */}
-      <motion.div
+      <motion.section
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.7 }}
-        className="mb-10"
-        style={{ border: '1px solid var(--color-border)', background: 'var(--color-bg-raised)' }}
+        className="mb-8"
+        aria-labelledby="lp-year"
       >
-        <div className="flex items-start gap-6 p-6" style={{ borderBottom: '1px solid var(--color-border)' }}>
-          <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 'var(--fs-48)', lineHeight: 1, color: 'var(--color-accent)', opacity: 0.6 }}>{personalYear}</span>
-          <div>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 'var(--fs-9)', letterSpacing: '3px', textTransform: 'uppercase', color: 'var(--color-accent)', marginBottom: 6, fontWeight: 'var(--fw-400)' }}>
-              Personal Year {year}
-            </p>
-            <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 'var(--fs-22)', fontWeight: 'var(--fw-400)', color: 'var(--color-ink)', marginBottom: 4 }}>
-              {pyMeaning.name}: {pyTheme?.theme}
-            </p>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 'var(--fs-12)', fontWeight: 'var(--fw-400)', color: 'var(--color-faint)' }}>{pyMeaning.tagline}</p>
-          </div>
-        </div>
-        <div className="px-6 py-5">
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 'var(--fs-9)', letterSpacing: '3px', textTransform: 'uppercase', color: 'var(--color-accent)', opacity: 0.6, marginBottom: 8, fontWeight: 'var(--fw-400)' }}>
-            {year} for you
-          </p>
-          <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 'var(--fs-17)', fontWeight: 'var(--fw-400)', lineHeight: 1.85, color: 'var(--color-body)' }}>
-            {pyTheme?.focus ?? ''}
-          </p>
-        </div>
-        <details className="lp-details" style={{ borderTop: '1px solid var(--color-border)' }}>
-          <summary className="px-6 py-4" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 'var(--fs-12)', fontWeight: 'var(--fw-500)', color: 'var(--color-accent-deep)' }}>
-            More about your personal year
-            <Chevron />
-          </summary>
-          {[
-            { label: 'What is a personal year?', text: personalYearIntro(year) },
-            { label: 'Watch for', text: pyTheme?.watch ?? '' },
-          ].map(({ label, text }) => (
-            <div key={label} className="px-6 py-5" style={{ borderTop: '1px solid var(--color-border)' }}>
-              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 'var(--fs-9)', letterSpacing: '3px', textTransform: 'uppercase', color: 'var(--color-accent)', opacity: 0.6, marginBottom: 8, fontWeight: 'var(--fw-400)' }}>
-                {label}
-              </p>
-              <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 'var(--fs-17)', fontWeight: 'var(--fw-400)', lineHeight: 1.85, color: 'var(--color-body)' }}>
-                {text}
+        <SectionHeading id="lp-year" label={`Your year ${year}`} title="Where you are right now" />
+        <div style={{ border: '1px solid var(--color-border)', background: 'var(--color-bg-raised)' }}>
+          <div className="flex items-center gap-5 p-6" style={{ borderBottom: '1px solid var(--color-border)' }}>
+            <span className="lp-year-number">{personalYear}</span>
+            <div>
+              <p style={{ ...blockLabel, marginBottom: 6 }}>Personal Year {year}</p>
+              <p style={{ fontFamily: serif, fontSize: 'var(--fs-22)', fontWeight: 'var(--fw-500)', lineHeight: 1.25, color: 'var(--color-ink)' }}>
+                {pyTheme?.theme}
               </p>
             </div>
-          ))}
-        </details>
-      </motion.div>
+          </div>
+
+          {personalYear >= 1 && personalYear <= 9 && (
+            <div className="px-6 py-5" style={{ borderBottom: '1px solid var(--color-border)' }}>
+              <p style={{ ...blockLabel, marginBottom: 12 }}>Year {personalYear} of your 9 year cycle</p>
+              <ol className="lp-cycle" aria-label={`You are in year ${personalYear} of 9`}>
+                {Array.from({ length: 9 }, (_, i) => i + 1).map((n) => (
+                  <li key={n} data-state={n === personalYear ? 'current' : n < personalYear ? 'done' : undefined} aria-current={n === personalYear ? 'step' : undefined}>
+                    {n}
+                  </li>
+                ))}
+              </ol>
+              <div className="lp-cycle-ends" aria-hidden="true">
+                <span>New beginnings</span>
+                <span>Completion</span>
+              </div>
+            </div>
+          )}
+
+          <details className="lp-details">
+            <summary className="px-6 py-4" style={{ fontFamily: sans, fontSize: 'var(--fs-12)', fontWeight: 'var(--fw-500)', color: 'var(--color-accent-deep)' }}>
+              Read your {year}
+              <Chevron />
+            </summary>
+            <div className="px-6 py-5" style={{ borderTop: '1px solid var(--color-border)' }}>
+              <p style={{ ...blockLabel, marginBottom: 8 }}>{year} for you</p>
+              <p style={{ fontFamily: serif, fontSize: 'var(--fs-17)', fontWeight: 'var(--fw-400)', lineHeight: 1.75, color: 'var(--color-body)' }}>
+                {pyTheme?.focus ?? ''}
+              </p>
+            </div>
+            {pyTheme?.watch && (
+              <div className="mx-6 mb-6 flex gap-3 p-4" style={{ background: 'var(--color-accent-soft)', borderLeft: '2px solid var(--color-accent)' }}>
+                <WatchIcon />
+                <div>
+                  <p style={{ ...blockLabel, color: 'var(--color-accent-deep)', marginBottom: 4 }}>Watch for</p>
+                  <p style={{ fontFamily: sans, fontSize: 'var(--fs-14)', fontWeight: 'var(--fw-400)', lineHeight: 1.6, color: 'var(--color-body)' }}>
+                    {pyTheme.watch}
+                  </p>
+                </div>
+              </div>
+            )}
+            <div className="px-6 py-5" style={{ borderTop: '1px solid var(--color-border)' }}>
+              <p style={{ ...blockLabel, marginBottom: 8 }}>What is a personal year?</p>
+              <p style={{ fontFamily: serif, fontSize: 'var(--fs-17)', fontWeight: 'var(--fw-400)', lineHeight: 1.75, color: 'var(--color-body)' }}>
+                {personalYearIntro(year)}
+              </p>
+            </div>
+          </details>
+        </div>
+      </motion.section>
 
       {/* ── Full report: short teaser, then the order form ── */}
       <motion.div
@@ -425,30 +573,48 @@ export default function LifePathResult({ lifePath, personalYear, birthDate }: Pr
         transition={{ delay: 0.75 }}
       >
         <div className="mb-6" style={{ border: '1px solid var(--color-border)', background: 'var(--color-bg-raised)' }}>
-          <div className="px-6 pt-6 text-center">
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 'var(--fs-9)', letterSpacing: '5px', textTransform: 'uppercase', color: 'var(--color-accent)', marginBottom: 10, fontWeight: 'var(--fw-400)' }}>
-              Your full picture
-            </p>
-            <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 'var(--fs-20)', fontWeight: 'var(--fw-400)', fontStyle: 'italic', lineHeight: 1.4, color: 'var(--color-ink)' }}>
+          <div className="px-6 pt-8 text-center">
+            <p className="eyebrow mb-3 justify-center">Your full picture</p>
+            <h3 style={{ fontFamily: serif, fontSize: 'var(--fs-26)', fontWeight: 'var(--fw-400)', lineHeight: 1.25, color: 'var(--color-ink)', marginBottom: 10 }}>
+              {locked.length > 0 ? `You have read 2 of your ${locked.length + 2} numbers` : 'There is more in your birth date'}
+            </h3>
+            <p style={{ fontFamily: sans, fontSize: 'var(--fs-14)', fontWeight: 'var(--fw-400)', lineHeight: 1.6, color: 'var(--color-muted)', maxWidth: 440, margin: '0 auto' }}>
               Your Life Path {lifePath} is the foundation. It cannot tell you where you are right now.
+              {locked.length > 0 && ' These numbers can, and they are already yours:'}
             </p>
           </div>
-          <ul className="px-6 py-5" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            {[
-              { title: 'Your Birthday Number', line: 'The specific flavour of your gifts: how your strengths actually show up in the world.' },
-              { title: 'Your Life Cycle and Pinnacle', line: 'The phase of life you are in now, and the conditions shaping what is easy and what resists.' },
-              { title: 'This month, and how it all connects', line: 'Where your numbers amplify each other, where they create friction, and why.' },
-            ].map(({ title, line }) => (
-              <li key={title} className="flex gap-3">
-                <LockIcon />
-                <span>
-                  <span className="sr-only">In the full report: </span>
-                  <span style={{ display: 'block', fontFamily: "'Cormorant Garamond', serif", fontSize: 'var(--fs-18)', fontWeight: 'var(--fw-500)', lineHeight: 1.3, color: 'var(--color-ink)' }}>{title}</span>
-                  <span style={{ display: 'block', fontFamily: "'DM Sans', sans-serif", fontSize: 'var(--fs-13)', fontWeight: 'var(--fw-400)', lineHeight: 1.5, color: 'var(--color-muted)' }}>{line}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
+
+          {locked.length > 0 && (
+            <>
+              <ol className="lp-progress px-6" aria-hidden="true">
+                {Array.from({ length: locked.length + 2 }, (_, i) => (
+                  <li key={i} data-done={i < 2 ? 'true' : undefined} />
+                ))}
+              </ol>
+              <ul className="lp-locked px-6">
+                {locked.map(({ label, number, detail }) => (
+                  <li key={label}>
+                    <span className="lp-locked-number">{number}</span>
+                    <span className="lp-locked-label">{label}</span>
+                    <span className="lp-locked-detail">{detail}</span>
+                    <span className="lp-locked-status">
+                      <LockIcon />
+                      Meaning in the full report
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+
+          <p className="px-6 pb-6 text-center" style={{ fontFamily: serif, fontSize: 'var(--fs-18)', fontWeight: 'var(--fw-400)', fontStyle: 'italic', lineHeight: 1.5, color: 'var(--color-ink)' }}>
+            The full report reads each one, and shows where they strengthen each other and where they pull apart.
+          </p>
+          <div className="px-6 pb-8 text-center">
+            <a href="#full-report" onClick={goToOrderForm} className="lp-unlock">
+              Unlock my full report &middot; {PRICE}
+            </a>
+          </div>
         </div>
 
         <div id="full-report" className="mb-6 px-6 py-10 sm:px-8" style={{ border: '1px solid var(--color-accent)', background: 'var(--color-accent-soft)', scrollMarginTop: 84 }}>
@@ -468,6 +634,7 @@ export default function LifePathResult({ lifePath, personalYear, birthDate }: Pr
           </div>
 
           <NumerologyLayer2Checkout birthDate={birthDate} lifePath={lifePath} personalYear={personalYear} />
+          <ReviewCarousel />
         </div>
 
         {/* ── The long version, for those who want it ── */}
