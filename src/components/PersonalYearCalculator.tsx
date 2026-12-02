@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import BirthDateField from './BirthDateField';
 import { PERSONAL_YEAR_PAGES, PY_YEAR, personalYearFor } from '@/lib/content/personalYear2027';
 
 const sans = "'DM Sans', sans-serif";
@@ -10,33 +11,26 @@ const serif = "'Cormorant Garamond', serif";
 /** Day and month are enough: the personal year does not use the birth year. */
 export default function PersonalYearCalculator() {
   const [birthDate, setBirthDate] = useState('');
+  const [submitted, setSubmitted] = useState(false);
   const [result, setResult] = useState<{ number: number; master: number | null } | null>(null);
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    setSubmitted(true);
     if (!birthDate) return;
     setResult(personalYearFor(birthDate, PY_YEAR));
   }
 
   return (
     <div className="mx-auto max-w-md">
-      <form onSubmit={handleSubmit} className="flex flex-col items-center gap-5">
-        <label htmlFor="py-birthdate" style={{ fontFamily: sans, fontSize: 'var(--fs-13)', fontWeight: 'var(--fw-500)', color: 'var(--color-ink)' }}>
-          Your date of birth
-        </label>
-        <input
+      <form onSubmit={handleSubmit} noValidate className="flex flex-col items-center gap-3">
+        <BirthDateField
           id="py-birthdate"
-          type="date"
-          required
-          min="1900-01-01"
-          max={new Date().toISOString().split('T')[0]}
-          value={birthDate}
-          onChange={(e) => {
-            setBirthDate(e.target.value);
+          showError={submitted}
+          onChange={(iso) => {
+            setBirthDate(iso);
             setResult(null);
           }}
-          className="lp-field"
-          style={{ background: 'var(--color-bg-raised)', borderRadius: 0, padding: '12px 16px', fontFamily: sans, fontSize: 'var(--fs-14)', color: 'var(--color-ink)', width: '100%', colorScheme: 'light' }}
         />
         <button
           type="submit"

@@ -556,3 +556,74 @@ input[type="date"]::-webkit-date-and-time-value {
     padding: 16px 8px;
   }
 }
+
+/* Date of birth as three number fields (day, month, year) */
+.lp-dob {
+  width: 100%;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.lp-dob-legend {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: var(--fs-13);
+  font-weight: var(--fw-500);
+  color: var(--color-ink);
+  text-align: center;
+}
+.lp-dob-row {
+  display: grid;
+  gap: 10px;
+}
+.lp-dob-part {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  text-align: left;
+}
+.lp-dob-part > span {
+  font-family: 'DM Sans', sans-serif;
+  font-size: var(--fs-11);
+  font-weight: var(--fw-500);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.lp-dob-part > input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  min-height: 52px;
+  padding: 12px 14px;
+  border-radius: 0;
+  background: var(--color-bg-raised);
+  font-family: 'DM Sans', sans-serif;
+  /* 16px or more, so iOS does not zoom the page on focus */
+  font-size: 18px;
+  font-weight: var(--fw-500);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+  text-align: center;
+}
+.lp-dob-part > input::placeholder {
+  color: var(--color-faint);
+  font-weight: 300;
+  opacity: 0.75;
+}
+.lp-dob-part > input:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 1px var(--color-accent);
+}
+.lp-dob-error {
+  min-height: 20px;
+  margin-top: 8px;
+  font-size: var(--fs-13);
+  line-height: 1.5;
+  color: #b03a2e;
+  text-align: left;
+}

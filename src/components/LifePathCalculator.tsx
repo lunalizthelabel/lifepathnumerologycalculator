@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import BirthDateField from './BirthDateField';
 import { calculateLifePath, calculatePersonalYear } from '@/lib/numerology';
 
 export type CalcResult = { lifePath: number; personalYear: number; date: string };
@@ -11,9 +12,11 @@ type Props = {
 
 export default function LifePathCalculator({ onResult }: Props) {
   const [birthDate, setBirthDate] = useState('');
+  const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitted(true);
     if (!birthDate) return;
     onResult({
       lifePath: calculateLifePath(birthDate),
@@ -23,33 +26,9 @@ export default function LifePathCalculator({ onResult }: Props) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col items-center gap-6">
-      <div className="relative w-full max-w-sm">
-        <input
-          type="date"
-          id="birthdate"
-          value={birthDate}
-          onChange={(e) => setBirthDate(e.target.value)}
-          required
-          min="1900-01-01"
-          max={new Date().toISOString().split('T')[0]}
-          style={{
-            background: 'var(--color-bg-raised)',
-            border: '1px solid var(--color-border)',
-            borderRadius: 0,
-            padding: '12px 16px',
-            fontFamily: "'DM Sans', sans-serif",
-            fontSize: 'var(--fs-14)',
-            fontWeight: 'var(--fw-400)',
-            color: 'var(--color-ink)',
-            width: '100%',
-            outline: 'none',
-            transition: 'border-color 0.2s',
-            colorScheme: 'light',
-          }}
-          onFocus={(e) => { e.target.style.borderColor = 'var(--color-accent)'; }}
-          onBlur={(e) => { e.target.style.borderColor = 'var(--color-border)'; }}
-        />
+    <form onSubmit={handleSubmit} noValidate className="flex flex-col items-center gap-4">
+      <div className="w-full max-w-sm">
+        <BirthDateField id="birthdate" onChange={setBirthDate} showError={submitted} />
       </div>
       <motion.button
         type="submit"
