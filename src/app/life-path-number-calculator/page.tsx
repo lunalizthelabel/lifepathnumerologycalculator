@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import HomeContent from '@/components/HomeContent';
 import ReportTeaser from '@/components/ReportTeaser';
+import OrderFormLink from '@/components/OrderFormLink';
 import NumberGrid from '@/components/NumberGrid';
 import FAQ from '@/components/FAQ';
 
@@ -130,6 +131,8 @@ const faqLd = {
 
 const sans = "'DM Sans', sans-serif";
 const serif = "'Cormorant Garamond', serif";
+
+const PRICE = process.env.NEXT_PUBLIC_LAYER2_PRICE_DISPLAY || '$11';
 
 const ctaStyle = {
   display: 'inline-block',
@@ -286,7 +289,7 @@ export default function CalculatorPage() {
             <p className="mx-auto mb-8 max-w-md" style={{ fontFamily: serif, fontSize: 'var(--fs-18)', fontWeight: 'var(--fw-400)', lineHeight: 1.75, color: 'var(--color-muted)' }}>
               It takes ten seconds and only needs your date of birth.
             </p>
-            <a href="#calculator" style={ctaStyle}>Back to the calculator</a>
+            <OrderFormLink style={ctaStyle}>Get my full 20-page report, {PRICE}</OrderFormLink>
           </div>
         </section>
 
