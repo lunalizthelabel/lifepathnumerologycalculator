@@ -1,54 +1,74 @@
-# YourNumerologyReport
-> Free numerology calculator for life path numbers and name numerology. Structured self-insight based on date of birth and name.
+# Life Path Numerology Calculator
+> Free life path number calculator and plain-language numerology reference. Enter a date of birth to get the life path number and personal year number, with meanings for all 12 life path numbers.
 
 ## Site
-- URL: https://yournumerologyreport.com
-- Description: Free numerology calculator. Computes life path number, personal year number, Expression number, and Soul Urge number using classical Pythagorean numerology methods.
-- Methodology: Pythagorean digit reduction. Master Numbers (11, 22, 33) are preserved and not reduced.
+- URL: https://lifepathnumerologycalculator.com
+- Description: Free numerology calculator. Computes the life path number and personal year number from a date of birth using Pythagorean digit reduction, and explains each result.
+- Cost: The calculator and all reference pages are free and need no account. An optional paid personal report (about 20 pages, delivered online and as a PDF) is available after calculating.
+- Nature of the content: Numerology is a symbolic tradition, not a science. Everything on the site is for entertainment and self-reflection, and is not medical, psychological, financial or legal advice.
 
 ## Pages
-- [Home: Free Numerology Calculator](https://yournumerologyreport.com): Landing page with free life path number calculator
-- [Numerology Calculator: Life Path Number](https://yournumerologyreport.com/life-path-number-calculator): Dedicated calculator page with full educational content, HowTo guide, and all 12 number meanings
-- [Numerology Calculator by Name](https://yournumerologyreport.com/numerology-calculator-name): Name numerology: Expression and Soul Urge numbers (calculator in development; full educational content available now)
-- [About](https://yournumerologyreport.com/about): Philosophy and methodology of YourNumerologyReport
-- [Privacy Policy](https://yournumerologyreport.com/privacy): GDPR-compliant privacy policy
-- [Disclaimer](https://yournumerologyreport.com/disclaimer): Legal disclaimer
+- [Life Path Calculator](https://lifepathnumerologycalculator.com): Homepage with the free life path number calculator
+- [Life Path Number Calculator](https://lifepathnumerologycalculator.com/life-path-number-calculator): Calculator with a full explanation of what a life path number is and how it is calculated
+- [Life Path Numbers and Their Meanings](https://lifepathnumerologycalculator.com/life-path-number): Overview of all 12 life path numbers
+- [Personal Year 2027 Calculator](https://lifepathnumerologycalculator.com/personal-year-2027): Calculator and overview of personal year numbers 1 to 9 for 2027
+- [Numerology Calculator by Name](https://lifepathnumerologycalculator.com/numerology-calculator-name): Explanation of Expression and Soul Urge numbers
+- [About](https://lifepathnumerologycalculator.com/about): Approach and method
+- [Privacy Policy](https://lifepathnumerologycalculator.com/privacy)
+- [Disclaimer](https://lifepathnumerologycalculator.com/disclaimer)
+
+## Life path numbers
+Each page covers the meaning, strengths, challenges, relationships, work and personal growth for that number.
+- [Life Path 1: The Leader](https://lifepathnumerologycalculator.com/life-path-number/1): independence, ambition, pioneering spirit
+- [Life Path 2: The Diplomat](https://lifepathnumerologycalculator.com/life-path-number/2): cooperation, sensitivity, intuitive harmony
+- [Life Path 3: The Creator](https://lifepathnumerologycalculator.com/life-path-number/3): self-expression, creativity, joy
+- [Life Path 4: The Builder](https://lifepathnumerologycalculator.com/life-path-number/4): discipline, structure, lasting foundations
+- [Life Path 5: The Free Spirit](https://lifepathnumerologycalculator.com/life-path-number/5): freedom, adaptability, dynamic change
+- [Life Path 6: The Nurturer](https://lifepathnumerologycalculator.com/life-path-number/6): responsibility, care, deep compassion
+- [Life Path 7: The Seeker](https://lifepathnumerologycalculator.com/life-path-number/7): introspection, wisdom, spiritual depth
+- [Life Path 8: The Strategist](https://lifepathnumerologycalculator.com/life-path-number/8): ambition, authority, material mastery
+- [Life Path 9: The Humanitarian](https://lifepathnumerologycalculator.com/life-path-number/9): completion, wisdom, universal service
+- [Life Path 11: The Visionary](https://lifepathnumerologycalculator.com/life-path-number/11): Master Number, heightened intuition and idealism
+- [Life Path 22: The Master Builder](https://lifepathnumerologycalculator.com/life-path-number/22): Master Number, turning dreams into reality at scale
+- [Life Path 33: The Master Teacher](https://lifepathnumerologycalculator.com/life-path-number/33): Master Number, compassionate wisdom and healing
+
+## Personal year numbers in 2027
+- [Personal Year 1 in 2027](https://lifepathnumerologycalculator.com/personal-year-2027/1): new beginnings
+- [Personal Year 2 in 2027](https://lifepathnumerologycalculator.com/personal-year-2027/2): patience and partnership
+- [Personal Year 3 in 2027](https://lifepathnumerologycalculator.com/personal-year-2027/3): expression and joy
+- [Personal Year 4 in 2027](https://lifepathnumerologycalculator.com/personal-year-2027/4): building
+- [Personal Year 5 in 2027](https://lifepathnumerologycalculator.com/personal-year-2027/5): change and freedom
+- [Personal Year 6 in 2027](https://lifepathnumerologycalculator.com/personal-year-2027/6): home and responsibility
+- [Personal Year 7 in 2027](https://lifepathnumerologycalculator.com/personal-year-2027/7): reflection
+- [Personal Year 8 in 2027](https://lifepathnumerologycalculator.com/personal-year-2027/8): ambition and results
+- [Personal Year 9 in 2027](https://lifepathnumerologycalculator.com/personal-year-2027/9): completion
 
 ## Key facts (citable)
 
-### What is a numerology calculator?
-A numerology calculator is a tool that computes core numerology numbers from a date of birth or full name. The most common result is the life path number, derived from the date of birth using Pythagorean digit reduction.
+### What is a life path number?
+The life path number is the central number in numerology. It is derived from the full date of birth and describes a person's natural strengths, recurring challenges and overall direction. There are 12 life path numbers: 1 to 9 and the Master Numbers 11, 22 and 33.
 
 ### How to calculate a life path number
-Sum every digit in the full date of birth (day, month, year) without separating them into groups. Reduce the total to a single digit by adding the digits of the sum repeatedly. Stop if the result is 11, 22, or 33. These are Master Numbers and are not reduced further.
+Add every digit of the full date of birth (day, month and year) together. Reduce the total by adding its digits, and repeat until a single digit is left. Stop if the result is 11, 22 or 33: these are Master Numbers and are not reduced further.
 
 Example: 14 March 1990 → 1+4+0+3+1+9+9+0 = 27 → 2+7 = 9 → Life Path 9 (The Humanitarian).
 
-### Life path numbers
-- 1: The Leader: independence, ambition, pioneering spirit
-- 2: The Diplomat: cooperation, sensitivity, intuitive harmony
-- 3: The Creator: self-expression, creativity, joy
-- 4: The Builder: discipline, structure, lasting foundations
-- 5: The Free Spirit: freedom, adaptability, dynamic change
-- 6: The Nurturer: responsibility, care, deep compassion
-- 7: The Seeker: introspection, wisdom, spiritual depth
-- 8: The Strategist: ambition, authority, material mastery
-- 9: The Humanitarian: completion, wisdom, universal service
-- 11: The Visionary: Master Number, heightened intuition and idealism
-- 22: The Master Builder: Master Number, turning dreams into reality at scale
-- 33: The Master Teacher: Master Number, compassionate wisdom and healing
+### What is a personal year number?
+The personal year number describes the main theme of one calendar year for a person. It is calculated from the birth day, the birth month and the year in question, reduced to a single digit, and it moves through a repeating cycle from 1 (new beginnings) to 9 (completion).
 
-### What is an Expression number?
-The Expression number (Destiny number) is calculated from all letters of the full birth name using the Pythagorean chart (A=1, B=2 ... I=9, repeating). It reveals natural talents and potential.
+Example for 2027, born 14 March: 1+4+0+3+2+0+2+7 = 19 → 1+9 = 10 → 1+0 = 1 → personal year 1.
 
-### What is a Soul Urge number?
-The Soul Urge number (Heart's Desire number) is calculated from the vowels only of the full birth name. It reveals innermost motivations and deepest desires.
-
-### What is a Personal Year number?
-The Personal Year number is calculated from the birth day, birth month, and current calendar year, reduced to a single digit. It reveals the dominant energy and theme of any given year.
+### Universal year 2027
+The universal year number for 2027 is 2+0+2+7 = 11, a Master Number that reduces to 2.
 
 ### Master Numbers
-Master Numbers (11, 22, 33) are not reduced further during digit reduction. They represent intensified versions of their base digits (2, 4, 6) and carry heightened potential and challenge. Approximately 10% of people have a Master Number life path.
+The Master Numbers 11, 22 and 33 are not reduced during the calculation. They carry the themes of their base digits (2, 4 and 6) in a more intense form.
 
-## Methodology note
-This site uses classical Pythagorean numerology. The life path calculation sums ALL digits of the full date string before reducing, not month, day, and year separately. Master Numbers are preserved at each reduction step.
+### What is an Expression number?
+The Expression number, also called the Destiny number, is calculated from all the letters of the full birth name using the Pythagorean chart (A=1, B=2 ... I=9, repeating). It describes natural talents.
+
+### What is a Soul Urge number?
+The Soul Urge number, also called the Heart's Desire number, is calculated from the vowels of the full birth name. It describes inner motivation.
+
+## Method note
+This site uses classical Pythagorean numerology. The life path calculation adds all digits of the full date of birth before reducing, and keeps the Master Numbers 11, 22 and 33.

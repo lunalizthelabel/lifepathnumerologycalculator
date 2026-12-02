@@ -7,8 +7,10 @@ export default function Footer() {
         <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 'var(--fs-11)', fontWeight: 'var(--fw-400)', color: 'var(--color-faint)' }}>
           &copy; {new Date().getFullYear()} Life Path Numerology Calculator. All rights reserved.
         </p>
-        <ul className="flex gap-6">
+        <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2">
           {[
+            { href: '/life-path-number', label: 'Life Path Numbers' },
+            { href: '/personal-year-2027', label: 'Personal Year 2027' },
             { href: '/about', label: 'About' },
             { href: '/privacy', label: 'Privacy Policy' },
             { href: '/disclaimer', label: 'Disclaimer' },
