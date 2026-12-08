@@ -238,7 +238,11 @@ export default function NumerologyLayer2Checkout({ birthDate, lifePath, personal
 
       <p style={{ ...smallPrint, textAlign: 'center', lineHeight: 1.7 }}>
         Secure payment via Stripe &middot; Instant delivery after purchase
-        <br />
+      </p>
+
+      <GuaranteeNote />
+
+      <p style={{ ...smallPrint, textAlign: 'center', lineHeight: 1.7, marginTop: 12 }}>
         <a href="/privacy" target="_blank" rel="noopener" style={linkStyle}>
           Privacy Policy
         </a>{' '}
@@ -247,8 +251,6 @@ export default function NumerologyLayer2Checkout({ birthDate, lifePath, personal
           Disclaimer
         </a>
       </p>
-
-      <GuaranteeNote />
     </form>
   );
 }
