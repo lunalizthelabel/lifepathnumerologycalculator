@@ -38,9 +38,12 @@ export default function LifePathCalculator({ onResult }: Props) {
           color: '#FDFAF6',
           fontFamily: "'DM Sans', sans-serif",
           fontSize: 'var(--fs-10)',
-          letterSpacing: '3px',
+          letterSpacing: '2px',
           textTransform: 'uppercase',
-          padding: '14px 32px',
+          padding: '14px 16px',
+          width: '100%',
+          maxWidth: 384,
+          whiteSpace: 'nowrap',
           border: 'none',
           borderRadius: 0,
           cursor: 'pointer',
@@ -50,7 +53,7 @@ export default function LifePathCalculator({ onResult }: Props) {
         onMouseEnter={(e) => { (e.target as HTMLElement).style.background = 'var(--color-accent-deep)'; }}
         onMouseLeave={(e) => { (e.target as HTMLElement).style.background = 'var(--color-accent)'; }}
       >
-        Calculate my life path
+        Calculate life path number
       </motion.button>
     </form>
   );
