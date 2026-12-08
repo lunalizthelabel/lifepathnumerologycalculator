@@ -1,4 +1,5 @@
 'use client';
+import GuaranteeNote from './GuaranteeNote';
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { motion } from 'framer-motion';
@@ -614,6 +615,7 @@ export default function LifePathResult({ lifePath, personalYear, birthDate }: Pr
             <a href="#full-report" onClick={goToOrderForm} className="lp-unlock">
               Unlock my full report &middot; {PRICE}
             </a>
+            <GuaranteeNote />
           </div>
         </div>
 

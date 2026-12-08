@@ -1,6 +1,7 @@
 'use client';
 
 import { useId, useRef, useState } from 'react';
+import GuaranteeNote from './GuaranteeNote';
 import { ENTERTAINMENT_ACK_TEXT, WITHDRAWAL_CONSENT_TEXT } from '@/lib/legal/withdrawalConsent';
 
 type Props = {
@@ -233,6 +234,8 @@ export default function NumerologyLayer2Checkout({ birthDate, lifePath, personal
       >
         {loading ? 'Redirecting...' : `Get Full Report · ${price}`}
       </button>
+
+      <GuaranteeNote />
 
       <p style={{ ...smallPrint, textAlign: 'center', lineHeight: 1.7 }}>
         Secure payment via Stripe &middot; Instant delivery after purchase

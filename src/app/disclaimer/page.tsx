@@ -59,7 +59,9 @@ The inclusion of any link does not constitute an endorsement of that site or its
 
 Under EU consumer law you normally have 14 days to withdraw from an online purchase. For digital content that is delivered straight away, this right ends once delivery starts, but only if you agree to that beforehand. That is why, before you pay, we ask you to tick a box confirming that you want your report delivered immediately and that you understand you lose your 14-day right of withdrawal as a result. You cannot buy the report without ticking it.
 
-We record the date, time, and wording of your consent, and confirm it on the invoice that Stripe emails to you after payment. If your report is not delivered or is faulty, you keep all your other legal rights. Contact us and we will put it right.`,
+We record the date, time, and wording of your consent, and confirm it on the invoice that Stripe emails to you after payment. If your report is not delivered or is faulty, you keep all your other legal rights. Contact us and we will put it right.
+
+Our own satisfaction guarantee comes on top of this and does not depend on the right of withdrawal. If you are not happy with your report, email info@lunalizbv.nl within 3 days of your purchase and we will refund the amount you paid.`,
   },
   {
     id: 'intellectual-property',

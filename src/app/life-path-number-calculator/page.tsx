@@ -3,6 +3,7 @@ import Link from 'next/link';
 import HomeContent from '@/components/HomeContent';
 import ReportTeaser from '@/components/ReportTeaser';
 import OrderFormLink from '@/components/OrderFormLink';
+import GuaranteeNote from '@/components/GuaranteeNote';
 import NumberGrid from '@/components/NumberGrid';
 import FAQ from '@/components/FAQ';
 
@@ -290,6 +291,7 @@ export default function CalculatorPage() {
               It takes ten seconds and only needs your date of birth.
             </p>
             <OrderFormLink style={ctaStyle}>Get my full 20-page report, {PRICE}</OrderFormLink>
+            <GuaranteeNote />
           </div>
         </section>
 
