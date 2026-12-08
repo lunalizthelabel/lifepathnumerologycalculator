@@ -5,23 +5,31 @@
  * unless they (a) expressly consent to immediate delivery and (b) acknowledge
  * that they thereby lose that right. Both are captured by this single checkbox.
  *
- * Since v2 the same checkbox label also opens with ENTERTAINMENT_ACK_TEXT
- * (it used to be a second checkbox). The waiver sentence itself is unchanged.
+ * Since v3 the checkbox no longer spells the waiver out. Its label is
+ * CHECKOUT_CONSENT_LABEL, which accepts the terms; the waiver sentence
+ * (WITHDRAWAL_CONSENT_TEXT, unchanged) is printed in those terms on the
+ * disclaimer page. Owner's decision of 2026-12-08 for a shorter checkout.
+ * Note: consent given by accepting linked terms is weaker than a waiver
+ * stated in the checkbox itself, so EU buyers may keep their 14-day right.
  *
  * The texts and their version live together here so they always change together.
  * If you change either text in any way, bump WITHDRAWAL_CONSENT_VERSION.
  *
  * Versions:
  *   v1-2026-11  two checkboxes: entertainment acknowledgement, and the waiver on its own
- *   v2-2026-11  one checkbox whose label is ENTERTAINMENT_ACK_TEXT + WITHDRAWAL_CONSENT_TEXT
+ *   v2-2026-11  one checkbox whose label is the entertainment acknowledgement + WITHDRAWAL_CONSENT_TEXT
+ *   v3-2026-12  one checkbox: CHECKOUT_CONSENT_LABEL; the waiver sits in the linked terms
  */
 
-export const WITHDRAWAL_CONSENT_VERSION = 'v2-2026-11';
+export const WITHDRAWAL_CONSENT_VERSION = 'v3-2026-12';
 
-/** First sentence of the checkout checkbox label. */
-export const ENTERTAINMENT_ACK_TEXT =
-  'I understand this report is for entertainment and self-reflection purposes only.';
+/** The checkout checkbox label. The words in CHECKOUT_TERMS_LINK_TEXT link to CHECKOUT_TERMS_HREF. */
+export const CHECKOUT_CONSENT_LABEL =
+  'I understand this report is for entertainment purposes and I agree to the terms and conditions.';
+export const CHECKOUT_TERMS_LINK_TEXT = 'terms and conditions';
+export const CHECKOUT_TERMS_HREF = '/disclaimer#right-of-withdrawal';
 
+/** The waiver sentence, part of the terms the buyer accepts. Shown on the disclaimer page. */
 export const WITHDRAWAL_CONSENT_TEXT =
   'I agree that my report is generated and delivered immediately after payment, and I acknowledge that I thereby lose my 14-day right of withdrawal.';
 
@@ -80,8 +88,8 @@ export function formatConsentTimestamp(iso: string): string {
 /** Statement printed on the Stripe invoice (emailed to the customer). Max 5000 chars for invoice footers. */
 export function consentConfirmationStatement(record: ConsentRecord): string {
   return (
-    `Right of withdrawal: on ${formatConsentTimestamp(record.consentTimestamp)} you expressly consented ` +
-    `to immediate generation and delivery of your digital report and acknowledged that you thereby ` +
-    `lose your 14-day right of withdrawal. Consent text (${record.consentTextVersion}): "${WITHDRAWAL_CONSENT_TEXT}"`
+    `Right of withdrawal: on ${formatConsentTimestamp(record.consentTimestamp)} you accepted our terms ` +
+    `and conditions at checkout ("${CHECKOUT_CONSENT_LABEL}"). These terms (${record.consentTextVersion}) include: ` +
+    `"${WITHDRAWAL_CONSENT_TEXT}"`
   );
 }

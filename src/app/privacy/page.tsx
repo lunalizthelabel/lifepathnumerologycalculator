@@ -36,7 +36,7 @@ The text of your report, which is stored so that you can read it online and down
 
 Payment details. Your payment is handled by Stripe. Card and bank details are entered on Stripe's own payment page and never reach our servers. We receive only a confirmation that the payment succeeded, the amount, and your email address.
 
-A record of your consent. Before payment you confirm that your report is delivered immediately and that you thereby lose your 14-day right of withdrawal. We keep a record of this confirmation, including the date and time and the version of the text you agreed to, as proof.
+A record of your consent. Before payment you accept our terms, which state that your report is delivered immediately and that you thereby lose your 14-day right of withdrawal. We keep a record of this confirmation, including the date and time and the version of the text you agreed to, as proof.
 
 Your report is written with the help of an artificial intelligence service. For this purpose your date of birth and the calculated numbers are sent to that service. Your email address, name and payment details are not sent to it. The report is for entertainment and self-reflection and has no legal or similarly significant effect on you.
 

@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState } from 'react';
 import GuaranteeNote from './GuaranteeNote';
-import { ENTERTAINMENT_ACK_TEXT, WITHDRAWAL_CONSENT_TEXT } from '@/lib/legal/withdrawalConsent';
+import { CHECKOUT_CONSENT_LABEL, CHECKOUT_TERMS_HREF, CHECKOUT_TERMS_LINK_TEXT } from '@/lib/legal/withdrawalConsent';
 
 type Props = {
   birthDate: string;
@@ -28,10 +28,12 @@ function showField(el: HTMLElement | null) {
   el.focus({ preventScroll: true });
 }
 
+const [labelBefore, labelAfter] = CHECKOUT_CONSENT_LABEL.split(CHECKOUT_TERMS_LINK_TEXT);
+
 export default function NumerologyLayer2Checkout({ birthDate, lifePath, personalYear }: Props) {
   const [email, setEmail] = useState('');
   const [emailError, setEmailError] = useState('');
-  // One consent box: entertainment-only acknowledgement plus the EU withdrawal waiver. Never pre-ticked.
+  // One consent box: entertainment-only acknowledgement plus acceptance of the terms. Never pre-ticked.
   const [consent, setConsent] = useState(false);
   const [consentError, setConsentError] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -159,7 +161,7 @@ export default function NumerologyLayer2Checkout({ birthDate, lifePath, personal
         )}
       </div>
 
-      {/* Single consent box. Both statements stay in full: entertainment only, and the EU withdrawal waiver. */}
+      {/* Single consent box: entertainment only, and acceptance of the terms (which hold the EU withdrawal waiver). */}
       <div>
         <div
           className="flex items-start gap-3"
@@ -188,21 +190,20 @@ export default function NumerologyLayer2Checkout({ birthDate, lifePath, personal
           <label
             htmlFor={consentId}
             className="cursor-pointer"
-            style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 'var(--fs-11)', fontWeight: 'var(--fw-400)', lineHeight: 1.6, color: 'var(--color-muted)' }}
+            style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 'var(--fs-12)', fontWeight: 'var(--fw-400)', lineHeight: 1.6, color: 'var(--color-muted)' }}
           >
-            {ENTERTAINMENT_ACK_TEXT} {WITHDRAWAL_CONSENT_TEXT}
+            {labelBefore}
+            <a href={CHECKOUT_TERMS_HREF} target="_blank" rel="noopener" style={{ color: 'var(--color-accent-deep)', textDecoration: 'underline' }}>
+              {CHECKOUT_TERMS_LINK_TEXT}
+            </a>
+            {labelAfter}
           </label>
         </div>
         {consentError && (
           <p id={consentErrorId} role="alert" style={{ ...messageStyle, marginTop: 16 }}>
-            Please tick this box to continue. Your report is delivered immediately, so we need your consent first.
+            Please tick this box to continue.
           </p>
         )}
-        <p style={{ ...smallPrint, marginTop: consentError ? 6 : 16, marginLeft: 30 }}>
-          <a href="/disclaimer#right-of-withdrawal" target="_blank" rel="noopener" style={{ color: 'var(--color-accent)', textDecoration: 'underline' }}>
-            About your right of withdrawal
-          </a>
-        </p>
       </div>
 
       {error && (
@@ -235,8 +236,6 @@ export default function NumerologyLayer2Checkout({ birthDate, lifePath, personal
         {loading ? 'Redirecting...' : `Get Full Report · ${price}`}
       </button>
 
-      <GuaranteeNote />
-
       <p style={{ ...smallPrint, textAlign: 'center', lineHeight: 1.7 }}>
         Secure payment via Stripe &middot; Instant delivery after purchase
         <br />
@@ -248,6 +247,8 @@ export default function NumerologyLayer2Checkout({ birthDate, lifePath, personal
           Disclaimer
         </a>
       </p>
+
+      <GuaranteeNote />
     </form>
   );
 }

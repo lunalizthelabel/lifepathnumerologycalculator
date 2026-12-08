@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
-  ENTERTAINMENT_ACK_TEXT,
+  CHECKOUT_CONSENT_LABEL,
+  CHECKOUT_TERMS_LINK_TEXT,
   WITHDRAWAL_CONSENT_TEXT,
   WITHDRAWAL_CONSENT_VERSION,
   buildConsentRecord,
@@ -16,12 +17,13 @@ describe('withdrawal consent helpers', () => {
     );
   });
 
-  it('keeps the entertainment acknowledgement wording and the current text version', () => {
-    expect(ENTERTAINMENT_ACK_TEXT).toBe(
-      'I understand this report is for entertainment and self-reflection purposes only.'
+  it('keeps the checkbox wording and the current text version', () => {
+    expect(CHECKOUT_CONSENT_LABEL).toBe(
+      'I understand this report is for entertainment purposes and I agree to the terms and conditions.'
     );
+    expect(CHECKOUT_CONSENT_LABEL).toContain(CHECKOUT_TERMS_LINK_TEXT);
     // Bump this whenever either consent text changes.
-    expect(WITHDRAWAL_CONSENT_VERSION).toBe('v2-2026-11');
+    expect(WITHDRAWAL_CONSENT_VERSION).toBe('v3-2026-12');
   });
 
   it('round-trips through Stripe metadata', () => {
@@ -48,6 +50,7 @@ describe('withdrawal consent helpers', () => {
     const s = consentConfirmationStatement(buildConsentRecord(new Date('2026-11-16T14:03:00Z')));
     expect(s).toContain('16 November 2026, 14:03 UTC');
     expect(s).toContain(WITHDRAWAL_CONSENT_TEXT);
+    expect(s).toContain(CHECKOUT_CONSENT_LABEL);
     expect(s).toContain(WITHDRAWAL_CONSENT_VERSION);
     expect(s.length).toBeLessThanOrEqual(5000); // Stripe invoice footer limit
   });
