@@ -55,6 +55,9 @@ export default function LifePathCalculator({ onResult }: Props) {
       >
         Calculate life path number
       </motion.button>
+      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 'var(--fs-13)', fontWeight: 'var(--fw-400)', color: 'var(--color-muted)', marginTop: -4 }}>
+        Try for free. No signup needed.
+      </p>
     </form>
   );
 }
