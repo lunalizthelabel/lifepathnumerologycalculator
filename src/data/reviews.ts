@@ -23,6 +23,7 @@ export const REVIEWS: Review[] = [
   },
   {
     text: 'Wonderful content, thanks.',
+    author: 'Jenny H.',
   },
   {
     text: 'Lovely report and great value, gracias',
