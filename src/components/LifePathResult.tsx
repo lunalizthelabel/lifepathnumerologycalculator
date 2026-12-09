@@ -615,6 +615,9 @@ export default function LifePathResult({ lifePath, personalYear, birthDate }: Pr
             <a href="#full-report" onClick={goToOrderForm} className="lp-unlock">
               Unlock my full report &middot; {PRICE}
             </a>
+            <p style={{ fontFamily: sans, fontSize: 'var(--fs-11)', fontWeight: 'var(--fw-400)', lineHeight: 1.7, color: 'var(--color-faint)', marginTop: 12 }}>
+              Secure payment via Stripe &middot; Instant delivery after purchase
+            </p>
             <GuaranteeNote />
           </div>
         </div>
