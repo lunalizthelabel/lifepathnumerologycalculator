@@ -8,13 +8,9 @@ import { usePathname } from 'next/navigation';
 const GA_ID = 'G-QC29FYQCGX';
 const CLARITY_ID = 'zseyb7cy5b';
 const CONSENT_KEY = 'ynr_cookie_consent';
-// 'true' is consent given before Microsoft Clarity was added: it covers Google
-// Analytics only, so the banner is shown once more. '2' covers both.
-const CONSENT_ALL = '2';
 
 export default function CookieBanner() {
   const [consent, setConsent] = useState<boolean>(false);
-  const [clarityConsent, setClarityConsent] = useState<boolean>(false);
   const [visible, setVisible] = useState<boolean>(false);
   const pathname = usePathname();
   // Report pages carry a private link and a personal reading: never record them.
@@ -22,21 +18,16 @@ export default function CookieBanner() {
 
   useEffect(() => {
     const stored = localStorage.getItem(CONSENT_KEY);
-    if (stored === CONSENT_ALL) {
+    if (stored === 'true') {
       setConsent(true);
-      setClarityConsent(true);
-    } else if (stored === 'true') {
-      setConsent(true);
-      setVisible(true);
     } else if (stored === null) {
       setVisible(true);
     }
   }, []);
 
   const accept = () => {
-    localStorage.setItem(CONSENT_KEY, CONSENT_ALL);
+    localStorage.setItem(CONSENT_KEY, 'true');
     setConsent(true);
-    setClarityConsent(true);
     setVisible(false);
   };
 
@@ -61,7 +52,7 @@ export default function CookieBanner() {
       )}
 
       {/* Microsoft Clarity — only loads after explicit consent, never on report pages */}
-      {clarityConsent && recordable && (
+      {consent && recordable && (
         <Script id="clarity-init" strategy="afterInteractive">
           {`
             (function(c,l,a,r,i,t,y){
