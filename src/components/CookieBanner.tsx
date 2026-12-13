@@ -3,26 +3,40 @@ import { useState, useEffect } from 'react';
 import Script from 'next/script';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 const GA_ID = 'G-QC29FYQCGX';
+const CLARITY_ID = 'zseyb7cy5b';
 const CONSENT_KEY = 'ynr_cookie_consent';
+// 'true' is consent given before Microsoft Clarity was added: it covers Google
+// Analytics only, so the banner is shown once more. '2' covers both.
+const CONSENT_ALL = '2';
 
 export default function CookieBanner() {
   const [consent, setConsent] = useState<boolean>(false);
+  const [clarityConsent, setClarityConsent] = useState<boolean>(false);
   const [visible, setVisible] = useState<boolean>(false);
+  const pathname = usePathname();
+  // Report pages carry a private link and a personal reading: never record them.
+  const recordable = !pathname?.startsWith('/report');
 
   useEffect(() => {
     const stored = localStorage.getItem(CONSENT_KEY);
-    if (stored === 'true') {
+    if (stored === CONSENT_ALL) {
       setConsent(true);
+      setClarityConsent(true);
+    } else if (stored === 'true') {
+      setConsent(true);
+      setVisible(true);
     } else if (stored === null) {
       setVisible(true);
     }
   }, []);
 
   const accept = () => {
-    localStorage.setItem(CONSENT_KEY, 'true');
+    localStorage.setItem(CONSENT_KEY, CONSENT_ALL);
     setConsent(true);
+    setClarityConsent(true);
     setVisible(false);
   };
 
@@ -46,6 +60,19 @@ export default function CookieBanner() {
         </>
       )}
 
+      {/* Microsoft Clarity — only loads after explicit consent, never on report pages */}
+      {clarityConsent && recordable && (
+        <Script id="clarity-init" strategy="afterInteractive">
+          {`
+            (function(c,l,a,r,i,t,y){
+              c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+              t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+              y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            })(window, document, "clarity", "script", "${CLARITY_ID}");
+          `}
+        </Script>
+      )}
+
       {/* Banner */}
       <AnimatePresence>
         {visible && (
@@ -61,7 +88,7 @@ export default function CookieBanner() {
           >
             <div className="mx-auto flex max-w-6xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="max-w-2xl text-sm leading-relaxed" style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 'var(--fw-400)', color: 'var(--color-muted)' }}>
-                We use Google Analytics to understand how visitors use this site. No personal data is
+                We use Google Analytics and Microsoft Clarity to understand how visitors use this site. No personal data is
                 sold or shared with third parties. You can read more in our{' '}
                 <Link
                   href="/privacy"

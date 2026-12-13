@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const LAST_UPDATED = '16 November 2026';
+const LAST_UPDATED = '13 December 2026';
 
 const sections = [
   {
@@ -45,6 +45,8 @@ Legal basis: Performance of a contract (Art. 6(1)(b) GDPR) for creating and deli
 **Analytics data (Google Analytics, with consent)**
 If you consent to analytics cookies via the cookie banner, we use Google Analytics 4 to collect anonymised information about how visitors use the site. This includes pages visited, time on site, general geographic region (country level), device type, and browser. We have enabled IP anonymisation, which means your full IP address is never stored by Google Analytics.
 
+If you consent, we also use Microsoft Clarity to see how visitors use the site. Clarity records visits as anonymous session recordings and heatmaps: the pages you view, where you click and tap, how far you scroll, your device type, browser and country. What you type into fields, such as your date of birth, is masked and is not recorded. Clarity is not loaded on your report page.
+
 Legal basis: Consent (Art. 6(1)(a) GDPR). Analytics are only activated after you click "Got it!" on the cookie banner.
 
 **Server logs**
@@ -61,12 +63,16 @@ Legal basis: Legitimate interests (Art. 6(1)(f) GDPR): maintaining a secure and 
 
 **Google Analytics cookies (_ga, _ga_*)**: these are set only after you have given consent. They are used by Google Analytics to distinguish visitors and track session data. They expire after 13 months (_ga) and 13 months (_ga_*). These cookies are set by Google and are subject to Google's Privacy Policy.
 
+**Microsoft Clarity cookies (_clck, _clsk)**: these are set only after you have given consent. They are used by Microsoft Clarity to recognise a returning visitor and to join the pages of one visit into a single recording. They expire after 12 months (_clck) and 1 day (_clsk). These cookies are subject to Microsoft's Privacy Statement.
+
 We do not use advertising cookies, tracking pixels, or any cookies that identify you personally.`,
   },
   {
     id: 'data-retention',
     heading: 'How long we keep data',
     body: `Analytics data in Google Analytics is retained for 14 months, after which it is automatically deleted. You can withdraw your consent at any time by clearing your browser's localStorage (key: ynr_cookie_consent). This will cause the cookie banner to reappear on your next visit and no further analytics data will be collected until consent is given again.
+
+Session recordings in Microsoft Clarity are retained for 30 days. Heatmap data is retained for up to 13 months.
 
 Server log data is retained for a maximum of 30 days.
 
@@ -80,6 +86,8 @@ Payment and invoice records, including the record of your consent, are kept for 
     id: 'third-parties',
     heading: 'Third-party services',
     body: `When analytics are enabled, data is processed by Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Ireland) under the terms of Google's Data Processing Agreement. Google may transfer data to countries outside the EEA. Where this occurs, Google relies on Standard Contractual Clauses approved by the European Commission as the lawful transfer mechanism.
+
+When analytics are enabled, Microsoft Clarity data is processed by Microsoft Ireland Operations Limited (One Microsoft Place, South County Business Park, Leopardstown, Dublin 18, Ireland). Microsoft may transfer data to countries outside the EEA, relying on the Standard Contractual Clauses or on an adequacy decision of the European Commission.
 
 For the full report we use the following service providers, each of which only receives the data it needs for its task:
 
