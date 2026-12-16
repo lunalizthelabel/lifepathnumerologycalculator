@@ -1,43 +1,55 @@
-// Small row of payment marks shown under the pay button. Which methods a buyer
+// Small row of payment badges shown under the pay button. Which methods a buyer
 // actually gets is decided by Stripe Checkout (device, country, dashboard
 // settings); this row only signals the common ones.
-// Apple Pay, Google Pay and Stripe paths: Simple Icons (CC0). Link is set as text.
+// Apple Pay, Google Pay and Stripe badges: activemerchant/payment_icons (MIT,
+// Shopify), stored in public/payment. Link has no badge in that set, so it is
+// set as text in a matching card until an official file is supplied.
 
-const pill: React.CSSProperties = {
-  display: 'inline-flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  width: 44,
-  height: 26,
-  border: '1px solid var(--color-border)',
-  borderRadius: 4,
-  background: 'var(--color-bg-raised)',
-  color: 'var(--color-ink)',
-};
+const W = 41;
+const H = 26;
+
+const badges = [
+  { src: '/payment/apple-pay.svg', name: 'Apple Pay' },
+  { src: '/payment/google-pay.svg', name: 'Google Pay' },
+];
 
 export default function PaymentMarks() {
   return (
     <ul
       aria-label="Ways to pay: Apple Pay, Google Pay, Link and cards, processed by Stripe"
-      style={{ display: 'flex', justifyContent: 'center', gap: 6, listStyle: 'none', margin: '12px 0 8px', padding: 0 }}
+      style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 6, listStyle: 'none', margin: '12px 0 8px', padding: 0 }}
     >
-      <li style={pill} title="Apple Pay">
-        <svg viewBox="4 8 17.2 8" height="11" fill="currentColor" aria-hidden="true">
-          <path d="M6.86 8.53c-.3.016-.668.199-.88.456-.191.22-.36.58-.316.918.338.03.675-.169.888-.418.205-.258.345-.603.308-.955zm2.207.42v5.493h.852v-1.877h1.18c1.078 0 1.835-.739 1.835-1.812 0-1.07-.742-1.805-1.808-1.805zm.852.719h.982c.739 0 1.161.396 1.161 1.089 0 .692-.422 1.092-1.164 1.092h-.979zm-3.154.3c-.45.01-.83.28-1.05.28-.235 0-.593-.264-.981-.257a1.446 1.446 0 0 0-1.23.747c-.527.908-.139 2.255.374 2.995.249.366.549.769.944.754.373-.014.52-.242.973-.242.454 0 .586.242.98.235.41-.007.667-.366.915-.733.286-.417.403-.82.41-.841-.007-.008-.79-.308-.797-1.209-.008-.754.615-1.113.644-1.135-.352-.52-.9-.578-1.09-.593a1.123 1.123 0 0 0-.092-.002zm8.204.397c-.99 0-1.606.533-1.652 1.256h.777c.072-.358.369-.586.845-.586.502 0 .803.266.803.711v.309l-1.097.064c-.951.054-1.488.484-1.488 1.184 0 .72.548 1.207 1.332 1.207.526 0 1.032-.281 1.264-.727h.019v.659h.788v-2.76c0-.803-.62-1.317-1.591-1.317zm1.94.072l1.446 4.009c0 .003-.073.24-.073.247-.125.41-.33.571-.711.571-.069 0-.206 0-.267-.015v.666c.06.011.267.019.335.019.83 0 1.226-.312 1.568-1.283l1.5-4.214h-.868l-1.012 3.259h-.015l-1.013-3.26zm-1.167 2.189v.316c0 .521-.45.917-1.024.917-.442 0-.731-.228-.731-.579 0-.342.278-.56.769-.593z" />
-        </svg>
-      </li>
-      <li style={pill} title="Google Pay">
-        <svg viewBox="0 6.8 24 10.6" height="12" fill="currentColor" aria-hidden="true">
-          <path d="M3.963 7.235A3.963 3.963 0 00.422 9.419a3.963 3.963 0 000 3.559 3.963 3.963 0 003.541 2.184c1.07 0 1.97-.352 2.627-.957.748-.69 1.18-1.71 1.18-2.916a4.722 4.722 0 00-.07-.806H3.964v1.526h2.14a1.835 1.835 0 01-.79 1.205c-.356.241-.814.379-1.35.379-1.034 0-1.911-.697-2.225-1.636a2.375 2.375 0 010-1.517c.314-.94 1.191-1.636 2.225-1.636a2.152 2.152 0 011.52.594l1.132-1.13a3.808 3.808 0 00-2.652-1.033zm6.501.55v6.9h.886V11.89h1.465c.603 0 1.11-.196 1.522-.588a1.911 1.911 0 00.635-1.464 1.92 1.92 0 00-.635-1.456 2.125 2.125 0 00-1.522-.598zm2.427.85a1.156 1.156 0 01.823.365 1.176 1.176 0 010 1.686 1.171 1.171 0 01-.877.357H11.35V8.635h1.487a1.156 1.156 0 01.054 0zm4.124 1.175c-.842 0-1.477.308-1.907.925l.781.491c.288-.417.68-.626 1.175-.626a1.255 1.255 0 01.856.323 1.009 1.009 0 01.366.785v.202c-.34-.193-.774-.289-1.3-.289-.617 0-1.11.145-1.479.434-.37.288-.554.677-.554 1.165a1.476 1.476 0 00.525 1.156c.35.308.785.463 1.305.463.61 0 1.098-.27 1.465-.81h.038v.655h.848v-2.909c0-.61-.19-1.09-.568-1.44-.38-.35-.896-.525-1.551-.525zm2.263.154l1.946 4.422-1.098 2.38h.915L24 9.963h-.965l-1.368 3.391h-.02l-1.406-3.39zm-2.146 2.368c.494 0 .88.11 1.156.33 0 .372-.147.696-.44.973a1.413 1.413 0 01-.997.414 1.081 1.081 0 01-.69-.232.708.708 0 01-.293-.578c0-.257.12-.47.363-.647.24-.173.54-.26.9-.26Z" />
-        </svg>
-      </li>
-      <li style={{ ...pill, fontFamily: "'DM Sans', sans-serif", fontSize: 12, fontWeight: 'var(--fw-600)', letterSpacing: '-0.2px', lineHeight: 1 }} title="Link">
+      {badges.map(({ src, name }) => (
+        <li key={name} style={{ display: 'flex' }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={src} alt="" title={name} width={W} height={H} loading="lazy" decoding="async" />
+        </li>
+      ))}
+      <li
+        title="Link"
+        style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          boxSizing: 'border-box',
+          width: W,
+          height: H,
+          border: '1px solid rgba(0,0,0,0.07)',
+          borderRadius: 3,
+          background: '#fff',
+          color: '#1d3944',
+          fontFamily: "'DM Sans', sans-serif",
+          fontSize: 12,
+          fontWeight: 'var(--fw-600)',
+          letterSpacing: '-0.2px',
+          lineHeight: 1,
+        }}
+      >
         <span aria-hidden="true">link</span>
       </li>
-      <li style={pill} title="Stripe">
-        <svg viewBox="3 0 18 24" height="13" fill="currentColor" aria-hidden="true">
-          <path d="M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C18.252.975 15.697 0 12.165 0 9.667 0 7.589.654 6.104 1.872 4.56 3.147 3.757 4.992 3.757 7.218c0 4.039 2.467 5.76 6.476 7.219 2.585.92 3.445 1.574 3.445 2.583 0 .98-.84 1.545-2.354 1.545-1.875 0-4.965-.921-6.99-2.109l-.9 5.555C5.175 22.99 8.385 24 11.714 24c2.641 0 4.843-.624 6.328-1.813 1.664-1.305 2.525-3.236 2.525-5.732 0-4.128-2.524-5.851-6.594-7.305h.003z" />
-        </svg>
+      <li style={{ display: 'flex' }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/payment/stripe.svg" alt="" title="Stripe" width={W} height={H} loading="lazy" decoding="async" />
       </li>
     </ul>
   );
