@@ -1,5 +1,4 @@
 'use client';
-import GuaranteeNote from './GuaranteeNote';
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { motion } from 'framer-motion';
@@ -505,137 +504,52 @@ export default function LifePathResult({ lifePath, personalYear, birthDate }: Pr
         </div>
       </motion.section>
 
-      {/* ── Personal Year ── */}
-      <motion.section
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.7 }}
-        className="mb-8"
-        aria-labelledby="lp-year"
-      >
-        <SectionHeading id="lp-year" label={`Your year ${year}`} title="Where you are right now" />
-        <div style={{ border: '1px solid var(--color-border)', background: 'var(--color-bg-raised)' }}>
-          <div className="flex items-center gap-5 p-6" style={{ borderBottom: '1px solid var(--color-border)' }}>
-            <span className="lp-year-number">{personalYear}</span>
-            <div>
-              <p style={{ ...blockLabel, marginBottom: 6 }}>Personal Year {year}</p>
-              <p style={{ fontFamily: serif, fontSize: 'var(--fs-22)', fontWeight: 'var(--fw-500)', lineHeight: 1.25, color: 'var(--color-ink)' }}>
-                {pyTheme?.theme}
-              </p>
-            </div>
-          </div>
-
-          {personalYear >= 1 && personalYear <= 9 && (
-            <div className="px-6 py-5" style={{ borderBottom: '1px solid var(--color-border)' }}>
-              <p style={{ ...blockLabel, marginBottom: 12 }}>Year {personalYear} of your 9 year cycle</p>
-              <ol className="lp-cycle" aria-label={`You are in year ${personalYear} of 9`}>
-                {Array.from({ length: 9 }, (_, i) => i + 1).map((n) => (
-                  <li key={n} data-state={n === personalYear ? 'current' : n < personalYear ? 'done' : undefined} aria-current={n === personalYear ? 'step' : undefined}>
-                    {n}
-                  </li>
-                ))}
-              </ol>
-              <div className="lp-cycle-ends" aria-hidden="true">
-                <span>New beginnings</span>
-                <span>Completion</span>
-              </div>
-            </div>
-          )}
-
-          <details className="lp-details">
-            <summary className="px-6 py-4" style={{ fontFamily: sans, fontSize: 'var(--fs-12)', fontWeight: 'var(--fw-500)', color: 'var(--color-accent-deep)' }}>
-              Read your {year}
-              <Chevron />
-            </summary>
-            <div className="px-6 py-5" style={{ borderTop: '1px solid var(--color-border)' }}>
-              <p style={{ ...blockLabel, marginBottom: 8 }}>{year} for you</p>
-              <p style={{ fontFamily: serif, fontSize: 'var(--fs-17)', fontWeight: 'var(--fw-400)', lineHeight: 1.75, color: 'var(--color-body)' }}>
-                {pyTheme?.focus ?? ''}
-              </p>
-            </div>
-            {pyTheme?.watch && (
-              <div className="mx-6 mb-6 flex gap-3 p-4" style={{ background: 'var(--color-accent-soft)', borderLeft: '2px solid var(--color-accent)' }}>
-                <WatchIcon />
-                <div>
-                  <p style={{ ...blockLabel, color: 'var(--color-accent-deep)', marginBottom: 4 }}>Watch for</p>
-                  <p style={{ fontFamily: sans, fontSize: 'var(--fs-14)', fontWeight: 'var(--fw-400)', lineHeight: 1.6, color: 'var(--color-body)' }}>
-                    {pyTheme.watch}
-                  </p>
-                </div>
-              </div>
-            )}
-            <div className="px-6 py-5" style={{ borderTop: '1px solid var(--color-border)' }}>
-              <p style={{ ...blockLabel, marginBottom: 8 }}>What is a personal year?</p>
-              <p style={{ fontFamily: serif, fontSize: 'var(--fs-17)', fontWeight: 'var(--fw-400)', lineHeight: 1.75, color: 'var(--color-body)' }}>
-                {personalYearIntro(year)}
-              </p>
-            </div>
-          </details>
-        </div>
-      </motion.section>
-
-      {/* ── Full report: short teaser, then the order form ── */}
+      {/* ── Full report: one section, pitch and order form together ── */}
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.75 }}
       >
-        <div className="mb-6" style={{ border: '1px solid var(--color-border)', background: 'var(--color-bg-raised)' }}>
-          <div className="px-6 pt-8 text-center">
-            <p className="eyebrow mb-3 justify-center">The full report</p>
-            <h3 style={{ fontFamily: serif, fontSize: 'var(--fs-26)', fontWeight: 'var(--fw-400)', lineHeight: 1.25, color: 'var(--color-ink)', marginBottom: 10 }}>
-              {locked.length > 0 ? `Your birth date holds ${locked.length + 2} numbers. You have read 2.` : 'There is more in your birth date'}
-            </h3>
-            <p style={{ fontFamily: sans, fontSize: 'var(--fs-14)', fontWeight: 'var(--fw-400)', lineHeight: 1.6, color: 'var(--color-muted)', maxWidth: 440, margin: '0 auto' }}>
-              {locked.length > 0
-                ? `Life Path ${lifePath} shows who you are. These ${locked.length} show where you are right now, and the full report explains each one:`
-                : `Life Path ${lifePath} shows who you are. The full report shows where you are right now.`}
-            </p>
-          </div>
+        <div id="full-report" className="mb-6 px-6 py-10 sm:px-8" style={{ border: '1px solid var(--color-accent)', background: 'var(--color-accent-soft)', scrollMarginTop: 84 }}>
+          <p className="eyebrow mb-3 justify-center">Go deeper</p>
+          <h3 style={{ fontFamily: serif, fontSize: 'var(--fs-30)', fontWeight: 'var(--fw-500)', color: 'var(--color-ink)', textAlign: 'center', lineHeight: 1.2, marginBottom: 12 }}>
+            Your full Life Path {lifePath} report
+          </h3>
+          <p style={{ fontFamily: sans, fontSize: 'var(--fs-15)', fontWeight: 'var(--fw-400)', lineHeight: 1.65, color: 'var(--color-body)', textAlign: 'center', maxWidth: 440, margin: '0 auto' }}>
+            What you just read is the short version. Your full report goes about 20 pages deep and is
+            written for your birth date alone.
+          </p>
 
           {locked.length > 0 && (
-            <ul className="lp-numbers px-6">
-              {locked.map(({ label, number, detail }) => (
-                <li key={label}>
-                  <span className="lp-numbers-number">{number}</span>
-                  <span>
-                    <span className="lp-numbers-label">{label}</span>
-                    <span className="lp-numbers-detail">{detail}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <>
+              <p style={{ ...blockLabel, textAlign: 'center', margin: '26px 0 0' }}>
+                It also reads {locked.length} numbers you have not seen yet
+              </p>
+              <ul className="lp-numbers">
+                {locked.map(({ label, number, detail }) => (
+                  <li key={label}>
+                    <span className="lp-numbers-number">{number}</span>
+                    <span>
+                      <span className="lp-numbers-label">{label}</span>
+                      <span className="lp-numbers-detail">{detail}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </>
           )}
 
-          <p className="px-6 pb-6 text-center" style={{ fontFamily: sans, fontSize: 'var(--fs-13)', fontWeight: 'var(--fw-500)', lineHeight: 1.6, color: 'var(--color-body)' }}>
-            About 20 pages &middot; Online and as PDF &middot; Ready in about 2 minutes
-          </p>
-          <div className="px-6 pb-8 text-center">
-            <a href="#full-report" onClick={goToOrderForm} className="lp-unlock">
-              Unlock my full report &middot; {PRICE}
-            </a>
-            <p style={{ fontFamily: sans, fontSize: 'var(--fs-11)', fontWeight: 'var(--fw-400)', lineHeight: 1.7, color: 'var(--color-faint)', marginTop: 12 }}>
-              Secure payment via Stripe &middot; Instant delivery after purchase
-            </p>
-            <GuaranteeNote />
-          </div>
-        </div>
-
-        <div id="full-report" className="mb-6 px-6 py-10 sm:px-8" style={{ border: '1px solid var(--color-accent)', background: 'var(--color-accent-soft)', scrollMarginTop: 84 }}>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 'var(--fs-10)', fontWeight: 'var(--fw-500)', color: 'var(--color-accent-deep)', textAlign: 'center', letterSpacing: '4px', textTransform: 'uppercase', marginBottom: 12 }}>
-            Order here
-          </p>
-          <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 'var(--fs-30)', fontWeight: 'var(--fw-500)', color: 'var(--color-ink)', textAlign: 'center', lineHeight: 1.2, marginBottom: 12 }}>
-            Your Full Numerology Report
-          </h3>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 'var(--fs-14)', fontWeight: 'var(--fw-400)', lineHeight: 1.65, color: 'var(--color-muted)', textAlign: 'center', maxWidth: 440, margin: '0 auto 28px' }}>
-            A personal report of about 20 pages, written for your birth date. Enter your email below,
-            pay securely, and read it online or download it as a PDF about 2 minutes later.
+          <p style={{ fontFamily: serif, fontSize: 'var(--fs-18)', fontWeight: 'var(--fw-400)', fontStyle: 'italic', lineHeight: 1.5, color: 'var(--color-ink)', textAlign: 'center', maxWidth: 440, margin: '22px auto 28px' }}>
+            And it shows where your numbers strengthen each other, and where they pull apart.
           </p>
 
           <div style={{ marginBottom: 28 }}>
             <SampleCarousel compact />
           </div>
+
+          <p style={{ fontFamily: sans, fontSize: 'var(--fs-14)', fontWeight: 'var(--fw-400)', lineHeight: 1.65, color: 'var(--color-muted)', textAlign: 'center', maxWidth: 440, margin: '0 auto 20px' }}>
+            Enter your email, pay securely, and read it online or as a PDF about 2 minutes later.
+          </p>
 
           <NumerologyLayer2Checkout birthDate={birthDate} lifePath={lifePath} personalYear={personalYear} />
           <ReviewCarousel />
@@ -707,6 +621,75 @@ export default function LifePathResult({ lifePath, personalYear, birthDate }: Pr
           </div>
         </details>
       </motion.div>
+
+      {/* ── Personal Year ── */}
+      <motion.section
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.7 }}
+        className="mb-8"
+        aria-labelledby="lp-year"
+      >
+        <SectionHeading id="lp-year" label={`Your year ${year}`} title="Where you are right now" />
+        <div style={{ border: '1px solid var(--color-border)', background: 'var(--color-bg-raised)' }}>
+          <div className="flex items-center gap-5 p-6" style={{ borderBottom: '1px solid var(--color-border)' }}>
+            <span className="lp-year-number">{personalYear}</span>
+            <div>
+              <p style={{ ...blockLabel, marginBottom: 6 }}>Personal Year {year}</p>
+              <p style={{ fontFamily: serif, fontSize: 'var(--fs-22)', fontWeight: 'var(--fw-500)', lineHeight: 1.25, color: 'var(--color-ink)' }}>
+                {pyTheme?.theme}
+              </p>
+            </div>
+          </div>
+
+          {personalYear >= 1 && personalYear <= 9 && (
+            <div className="px-6 py-5" style={{ borderBottom: '1px solid var(--color-border)' }}>
+              <p style={{ ...blockLabel, marginBottom: 12 }}>Year {personalYear} of your 9 year cycle</p>
+              <ol className="lp-cycle" aria-label={`You are in year ${personalYear} of 9`}>
+                {Array.from({ length: 9 }, (_, i) => i + 1).map((n) => (
+                  <li key={n} data-state={n === personalYear ? 'current' : n < personalYear ? 'done' : undefined} aria-current={n === personalYear ? 'step' : undefined}>
+                    {n}
+                  </li>
+                ))}
+              </ol>
+              <div className="lp-cycle-ends" aria-hidden="true">
+                <span>New beginnings</span>
+                <span>Completion</span>
+              </div>
+            </div>
+          )}
+
+          <details className="lp-details">
+            <summary className="px-6 py-4" style={{ fontFamily: sans, fontSize: 'var(--fs-12)', fontWeight: 'var(--fw-500)', color: 'var(--color-accent-deep)' }}>
+              Read your {year}
+              <Chevron />
+            </summary>
+            <div className="px-6 py-5" style={{ borderTop: '1px solid var(--color-border)' }}>
+              <p style={{ ...blockLabel, marginBottom: 8 }}>{year} for you</p>
+              <p style={{ fontFamily: serif, fontSize: 'var(--fs-17)', fontWeight: 'var(--fw-400)', lineHeight: 1.75, color: 'var(--color-body)' }}>
+                {pyTheme?.focus ?? ''}
+              </p>
+            </div>
+            {pyTheme?.watch && (
+              <div className="mx-6 mb-6 flex gap-3 p-4" style={{ background: 'var(--color-accent-soft)', borderLeft: '2px solid var(--color-accent)' }}>
+                <WatchIcon />
+                <div>
+                  <p style={{ ...blockLabel, color: 'var(--color-accent-deep)', marginBottom: 4 }}>Watch for</p>
+                  <p style={{ fontFamily: sans, fontSize: 'var(--fs-14)', fontWeight: 'var(--fw-400)', lineHeight: 1.6, color: 'var(--color-body)' }}>
+                    {pyTheme.watch}
+                  </p>
+                </div>
+              </div>
+            )}
+            <div className="px-6 py-5" style={{ borderTop: '1px solid var(--color-border)' }}>
+              <p style={{ ...blockLabel, marginBottom: 8 }}>What is a personal year?</p>
+              <p style={{ fontFamily: serif, fontSize: 'var(--fs-17)', fontWeight: 'var(--fw-400)', lineHeight: 1.75, color: 'var(--color-body)' }}>
+                {personalYearIntro(year)}
+              </p>
+            </div>
+          </details>
+        </div>
+      </motion.section>
 
       {/* ── Download ── */}
       <motion.div
