@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState } from 'react';
 import GuaranteeNote from './GuaranteeNote';
+import PaymentMarks from './PaymentMarks';
 import { CHECKOUT_CONSENT_LABEL, CHECKOUT_TERMS_HREF, CHECKOUT_TERMS_LINK_TEXT } from '@/lib/legal/withdrawalConsent';
 
 type Props = {
@@ -235,6 +236,8 @@ export default function NumerologyLayer2Checkout({ birthDate, lifePath, personal
       >
         {loading ? 'Redirecting...' : `Get Full Report · ${price}`}
       </button>
+
+      <PaymentMarks />
 
       <p style={{ ...smallPrint, textAlign: 'center', lineHeight: 1.7 }}>
         Secure payment via Stripe &middot; Instant delivery after purchase
