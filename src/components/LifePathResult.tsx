@@ -262,10 +262,10 @@ function lockedNumbers(birthDate: string) {
     const n = calculateCoreNumbers(birthDate);
     const month = new Date().toLocaleString('en-US', { month: 'long' });
     return [
-      { label: 'Birthday Number', number: n.birthdayNumber, detail: 'The talent you were born with' },
-      { label: 'Life Cycle', number: n.activeCycle.number, detail: `The chapter you are in (${ageRange(n.activeCycle.fromAge, n.activeCycle.toAge).toLowerCase()})` },
-      { label: 'Pinnacle', number: n.activePinnacle.number, detail: `Your main opportunity (${ageRange(n.activePinnacle.fromAge, n.activePinnacle.toAge).toLowerCase()})` },
-      { label: 'Personal Month', number: n.personalMonth, detail: `What ${month} ${n.currentYear} asks of you` },
+      { label: 'Birthday Number', number: n.birthdayNumber, detail: 'Your natural talent' },
+      { label: 'Life Cycle', number: n.activeCycle.number, detail: `Your chapter, ${ageRange(n.activeCycle.fromAge, n.activeCycle.toAge).toLowerCase()}` },
+      { label: 'Pinnacle', number: n.activePinnacle.number, detail: `Your opportunity, ${ageRange(n.activePinnacle.fromAge, n.activePinnacle.toAge).toLowerCase()}` },
+      { label: 'Personal Month', number: n.personalMonth, detail: `Your ${month} ${n.currentYear}` },
     ];
   } catch {
     return [];
@@ -529,10 +529,8 @@ export default function LifePathResult({ lifePath, personalYear, birthDate }: Pr
                 {locked.map(({ label, number, detail }) => (
                   <li key={label}>
                     <span className="lp-numbers-number">{number}</span>
-                    <span>
-                      <span className="lp-numbers-label">{label}</span>
-                      <span className="lp-numbers-detail">{detail}</span>
-                    </span>
+                    <span className="lp-numbers-label">{label}</span>
+                    <span className="lp-numbers-detail">{detail}</span>
                   </li>
                 ))}
               </ul>
