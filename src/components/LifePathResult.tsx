@@ -214,15 +214,6 @@ function goToOrderForm(e?: { preventDefault: () => void }) {
   box.querySelector<HTMLInputElement>('input[type="email"]')?.focus({ preventScroll: true });
 }
 
-function LockIcon() {
-  return (
-    <svg width="14" height="16" viewBox="0 0 14 16" fill="none" aria-hidden="true" style={{ flexShrink: 0, marginTop: 4, color: 'var(--color-accent)' }}>
-      <rect x="1.5" y="7" width="11" height="8" stroke="currentColor" strokeWidth="1.2" />
-      <path d="M4 7V4.5a3 3 0 0 1 6 0V7" stroke="currentColor" strokeWidth="1.2" />
-    </svg>
-  );
-}
-
 function Chevron() {
   return (
     <svg className="lp-details-icon" width="14" height="8" viewBox="0 0 14 8" fill="none" aria-hidden="true">
@@ -272,10 +263,10 @@ function lockedNumbers(birthDate: string) {
     const n = calculateCoreNumbers(birthDate);
     const month = new Date().toLocaleString('en-US', { month: 'long' });
     return [
-      { label: 'Birthday Number', number: n.birthdayNumber, detail: 'How your gifts show up' },
-      { label: 'Life Cycle', number: n.activeCycle.number, detail: ageRange(n.activeCycle.fromAge, n.activeCycle.toAge) },
-      { label: 'Pinnacle', number: n.activePinnacle.number, detail: ageRange(n.activePinnacle.fromAge, n.activePinnacle.toAge) },
-      { label: 'Personal Month', number: n.personalMonth, detail: `${month} ${n.currentYear}` },
+      { label: 'Birthday Number', number: n.birthdayNumber, detail: 'The talent you were born with' },
+      { label: 'Life Cycle', number: n.activeCycle.number, detail: `The chapter you are in (${ageRange(n.activeCycle.fromAge, n.activeCycle.toAge).toLowerCase()})` },
+      { label: 'Pinnacle', number: n.activePinnacle.number, detail: `Your main opportunity (${ageRange(n.activePinnacle.fromAge, n.activePinnacle.toAge).toLowerCase()})` },
+      { label: 'Personal Month', number: n.personalMonth, detail: `What ${month} ${n.currentYear} asks of you` },
     ];
   } catch {
     return [];
@@ -432,6 +423,22 @@ export default function LifePathResult({ lifePath, personalYear, birthDate }: Pr
         </motion.p>
       </div>
 
+      {/* ── Short offer, phones only: most visitors never scroll to the order form ── */}
+      <aside className="lp-offer" aria-labelledby="lp-offer-title">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/report-samples/page-5.jpg" alt="Sample page from a full report" width={600} height={849} loading="lazy" decoding="async" />
+        <div>
+          <h3 id="lp-offer-title">Your full Life Path {lifePath} report</h3>
+          <p className="lp-offer-text">About 20 pages, written for your birth date. Ready in about 2 minutes.</p>
+          <p className="lp-offer-price">
+            {PRICE} <span>one-time payment</span>
+          </p>
+        </div>
+        <a href="#full-report" onClick={goToOrderForm} className="lp-unlock">
+          Get my full report
+        </a>
+      </aside>
+
       {/* ── Life path: purpose first, then the rest as short points ── */}
       <motion.section
         initial={{ opacity: 0, y: 20 }}
@@ -575,41 +582,33 @@ export default function LifePathResult({ lifePath, personalYear, birthDate }: Pr
       >
         <div className="mb-6" style={{ border: '1px solid var(--color-border)', background: 'var(--color-bg-raised)' }}>
           <div className="px-6 pt-8 text-center">
-            <p className="eyebrow mb-3 justify-center">Your full picture</p>
+            <p className="eyebrow mb-3 justify-center">The full report</p>
             <h3 style={{ fontFamily: serif, fontSize: 'var(--fs-26)', fontWeight: 'var(--fw-400)', lineHeight: 1.25, color: 'var(--color-ink)', marginBottom: 10 }}>
-              {locked.length > 0 ? `You have read 2 of your ${locked.length + 2} numbers` : 'There is more in your birth date'}
+              {locked.length > 0 ? `Your birth date holds ${locked.length + 2} numbers. You have read 2.` : 'There is more in your birth date'}
             </h3>
             <p style={{ fontFamily: sans, fontSize: 'var(--fs-14)', fontWeight: 'var(--fw-400)', lineHeight: 1.6, color: 'var(--color-muted)', maxWidth: 440, margin: '0 auto' }}>
-              Your Life Path {lifePath} is the foundation. It cannot tell you where you are right now.
-              {locked.length > 0 && ' These numbers can, and they are already yours:'}
+              {locked.length > 0
+                ? `Life Path ${lifePath} shows who you are. These ${locked.length} show where you are right now, and the full report explains each one:`
+                : `Life Path ${lifePath} shows who you are. The full report shows where you are right now.`}
             </p>
           </div>
 
           {locked.length > 0 && (
-            <>
-              <ol className="lp-progress px-6" aria-hidden="true">
-                {Array.from({ length: locked.length + 2 }, (_, i) => (
-                  <li key={i} data-done={i < 2 ? 'true' : undefined} />
-                ))}
-              </ol>
-              <ul className="lp-locked px-6">
-                {locked.map(({ label, number, detail }) => (
-                  <li key={label}>
-                    <span className="lp-locked-number">{number}</span>
-                    <span className="lp-locked-label">{label}</span>
-                    <span className="lp-locked-detail">{detail}</span>
-                    <span className="lp-locked-status">
-                      <LockIcon />
-                      Meaning in the full report
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </>
+            <ul className="lp-numbers px-6">
+              {locked.map(({ label, number, detail }) => (
+                <li key={label}>
+                  <span className="lp-numbers-number">{number}</span>
+                  <span>
+                    <span className="lp-numbers-label">{label}</span>
+                    <span className="lp-numbers-detail">{detail}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
           )}
 
-          <p className="px-6 pb-6 text-center" style={{ fontFamily: serif, fontSize: 'var(--fs-18)', fontWeight: 'var(--fw-400)', fontStyle: 'italic', lineHeight: 1.5, color: 'var(--color-ink)' }}>
-            The full report reads each one, and shows where they strengthen each other and where they pull apart.
+          <p className="px-6 pb-6 text-center" style={{ fontFamily: sans, fontSize: 'var(--fs-13)', fontWeight: 'var(--fw-500)', lineHeight: 1.6, color: 'var(--color-body)' }}>
+            About 20 pages &middot; Online and as PDF &middot; Ready in about 2 minutes
           </p>
           <div className="px-6 pb-8 text-center">
             <a href="#full-report" onClick={goToOrderForm} className="lp-unlock">
