@@ -357,6 +357,8 @@ export default function LifePathResult({ lifePath, personalYear, birthDate }: Pr
   const year = new Date().getFullYear();
   const [purpose, ...points] = splitSentences(meaning.description);
   const locked = lockedNumbers(birthDate);
+  const cycle = locked.find((n) => n.label === 'Life Cycle');
+  const pinnacle = locked.find((n) => n.label === 'Pinnacle');
 
   const handleDownload = async () => {
     if (downloading) return;
@@ -504,6 +506,91 @@ export default function LifePathResult({ lifePath, personalYear, birthDate }: Pr
         </div>
       </motion.section>
 
+      {/* ── Personal Year ── */}
+      <motion.section
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.7 }}
+        className="mb-8"
+        aria-labelledby="lp-year"
+      >
+        <SectionHeading id="lp-year" label={`Your year ${year}`} title="Where you are right now" />
+        <div style={{ border: '1px solid var(--color-border)', background: 'var(--color-bg-raised)' }}>
+          <div className="flex items-center gap-5 p-6" style={{ borderBottom: '1px solid var(--color-border)' }}>
+            <span className="lp-year-number">{personalYear}</span>
+            <div>
+              <p style={{ ...blockLabel, marginBottom: 6 }}>Personal Year {year}</p>
+              <p style={{ fontFamily: serif, fontSize: 'var(--fs-22)', fontWeight: 'var(--fw-500)', lineHeight: 1.25, color: 'var(--color-ink)' }}>
+                {pyTheme?.theme}
+              </p>
+            </div>
+          </div>
+
+          {personalYear >= 1 && personalYear <= 9 && (
+            <div className="px-6 py-5" style={{ borderBottom: '1px solid var(--color-border)' }}>
+              <p style={{ ...blockLabel, marginBottom: 12 }}>Year {personalYear} of your 9 year cycle</p>
+              <ol className="lp-cycle" aria-label={`You are in year ${personalYear} of 9`}>
+                {Array.from({ length: 9 }, (_, i) => i + 1).map((n) => (
+                  <li key={n} data-state={n === personalYear ? 'current' : n < personalYear ? 'done' : undefined} aria-current={n === personalYear ? 'step' : undefined}>
+                    {n}
+                  </li>
+                ))}
+              </ol>
+              <div className="lp-cycle-ends" aria-hidden="true">
+                <span>New beginnings</span>
+                <span>Completion</span>
+              </div>
+            </div>
+          )}
+
+          <details className="lp-details">
+            <summary className="px-6 py-4" style={{ fontFamily: sans, fontSize: 'var(--fs-12)', fontWeight: 'var(--fw-500)', color: 'var(--color-accent-deep)' }}>
+              Read your {year}
+              <Chevron />
+            </summary>
+            <div className="px-6 py-5" style={{ borderTop: '1px solid var(--color-border)' }}>
+              <p style={{ ...blockLabel, marginBottom: 8 }}>{year} for you</p>
+              <p style={{ fontFamily: serif, fontSize: 'var(--fs-17)', fontWeight: 'var(--fw-400)', lineHeight: 1.75, color: 'var(--color-body)' }}>
+                {pyTheme?.focus ?? ''}
+              </p>
+            </div>
+            {pyTheme?.watch && (
+              <div className="mx-6 mb-6 flex gap-3 p-4" style={{ background: 'var(--color-accent-soft)', borderLeft: '2px solid var(--color-accent)' }}>
+                <WatchIcon />
+                <div>
+                  <p style={{ ...blockLabel, color: 'var(--color-accent-deep)', marginBottom: 4 }}>Watch for</p>
+                  <p style={{ fontFamily: sans, fontSize: 'var(--fs-14)', fontWeight: 'var(--fw-400)', lineHeight: 1.6, color: 'var(--color-body)' }}>
+                    {pyTheme.watch}
+                  </p>
+                </div>
+              </div>
+            )}
+            <div className="px-6 py-5" style={{ borderTop: '1px solid var(--color-border)' }}>
+              <p style={{ ...blockLabel, marginBottom: 8 }}>What is a personal year?</p>
+              <p style={{ fontFamily: serif, fontSize: 'var(--fs-17)', fontWeight: 'var(--fw-400)', lineHeight: 1.75, color: 'var(--color-body)' }}>
+                {personalYearIntro(year)}
+              </p>
+            </div>
+          </details>
+        </div>
+      </motion.section>
+
+      {/* ── Hook: the visitor's own combination, answered only in the report ── */}
+      <div className="mb-8 px-4 text-center">
+        <p className="eyebrow mb-4 justify-center">One more thing</p>
+        <p style={{ fontFamily: serif, fontSize: 'var(--fs-22)', fontWeight: 'var(--fw-400)', lineHeight: 1.45, color: 'var(--color-ink)', maxWidth: 480, margin: '0 auto' }}>
+          Life Path {lifePath} in a Personal Year {personalYear} is only part of your picture.
+          {cycle && pinnacle && (
+            <>
+              {' '}Right now you are also in a {cycle.number} Life Cycle and a {pinnacle.number} Pinnacle.
+            </>
+          )}
+        </p>
+        <p style={{ fontFamily: serif, fontSize: 'var(--fs-20)', fontWeight: 'var(--fw-400)', fontStyle: 'italic', lineHeight: 1.45, color: 'var(--color-accent-deep)', maxWidth: 480, margin: '12px auto 0' }}>
+          What does that combination mean for you?
+        </p>
+      </div>
+
       {/* ── Full report: one section, pitch and order form together ── */}
       <motion.div
         initial={{ opacity: 0, y: 10 }}
@@ -619,75 +706,6 @@ export default function LifePathResult({ lifePath, personalYear, birthDate }: Pr
           </div>
         </details>
       </motion.div>
-
-      {/* ── Personal Year ── */}
-      <motion.section
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.7 }}
-        className="mb-8"
-        aria-labelledby="lp-year"
-      >
-        <SectionHeading id="lp-year" label={`Your year ${year}`} title="Where you are right now" />
-        <div style={{ border: '1px solid var(--color-border)', background: 'var(--color-bg-raised)' }}>
-          <div className="flex items-center gap-5 p-6" style={{ borderBottom: '1px solid var(--color-border)' }}>
-            <span className="lp-year-number">{personalYear}</span>
-            <div>
-              <p style={{ ...blockLabel, marginBottom: 6 }}>Personal Year {year}</p>
-              <p style={{ fontFamily: serif, fontSize: 'var(--fs-22)', fontWeight: 'var(--fw-500)', lineHeight: 1.25, color: 'var(--color-ink)' }}>
-                {pyTheme?.theme}
-              </p>
-            </div>
-          </div>
-
-          {personalYear >= 1 && personalYear <= 9 && (
-            <div className="px-6 py-5" style={{ borderBottom: '1px solid var(--color-border)' }}>
-              <p style={{ ...blockLabel, marginBottom: 12 }}>Year {personalYear} of your 9 year cycle</p>
-              <ol className="lp-cycle" aria-label={`You are in year ${personalYear} of 9`}>
-                {Array.from({ length: 9 }, (_, i) => i + 1).map((n) => (
-                  <li key={n} data-state={n === personalYear ? 'current' : n < personalYear ? 'done' : undefined} aria-current={n === personalYear ? 'step' : undefined}>
-                    {n}
-                  </li>
-                ))}
-              </ol>
-              <div className="lp-cycle-ends" aria-hidden="true">
-                <span>New beginnings</span>
-                <span>Completion</span>
-              </div>
-            </div>
-          )}
-
-          <details className="lp-details">
-            <summary className="px-6 py-4" style={{ fontFamily: sans, fontSize: 'var(--fs-12)', fontWeight: 'var(--fw-500)', color: 'var(--color-accent-deep)' }}>
-              Read your {year}
-              <Chevron />
-            </summary>
-            <div className="px-6 py-5" style={{ borderTop: '1px solid var(--color-border)' }}>
-              <p style={{ ...blockLabel, marginBottom: 8 }}>{year} for you</p>
-              <p style={{ fontFamily: serif, fontSize: 'var(--fs-17)', fontWeight: 'var(--fw-400)', lineHeight: 1.75, color: 'var(--color-body)' }}>
-                {pyTheme?.focus ?? ''}
-              </p>
-            </div>
-            {pyTheme?.watch && (
-              <div className="mx-6 mb-6 flex gap-3 p-4" style={{ background: 'var(--color-accent-soft)', borderLeft: '2px solid var(--color-accent)' }}>
-                <WatchIcon />
-                <div>
-                  <p style={{ ...blockLabel, color: 'var(--color-accent-deep)', marginBottom: 4 }}>Watch for</p>
-                  <p style={{ fontFamily: sans, fontSize: 'var(--fs-14)', fontWeight: 'var(--fw-400)', lineHeight: 1.6, color: 'var(--color-body)' }}>
-                    {pyTheme.watch}
-                  </p>
-                </div>
-              </div>
-            )}
-            <div className="px-6 py-5" style={{ borderTop: '1px solid var(--color-border)' }}>
-              <p style={{ ...blockLabel, marginBottom: 8 }}>What is a personal year?</p>
-              <p style={{ fontFamily: serif, fontSize: 'var(--fs-17)', fontWeight: 'var(--fw-400)', lineHeight: 1.75, color: 'var(--color-body)' }}>
-                {personalYearIntro(year)}
-              </p>
-            </div>
-          </details>
-        </div>
-      </motion.section>
 
       {/* ── Download ── */}
       <motion.div
